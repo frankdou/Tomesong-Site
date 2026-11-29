@@ -89,7 +89,7 @@ export const ui = {
     footer: { tagline: 'PDFs that read themselves.', rights: 'All rights reserved.' },
     privacy: {
       title: 'Privacy Policy',
-      updated: 'Last updated: November 29, 2025',
+      updated: 'Last updated: November 29, 2026',
       intro:
         'SpokenPage is built to work entirely on your device. This policy explains what that means in practice. The short version: we do not collect anything.',
       sections: [
@@ -212,7 +212,7 @@ export const ui = {
     footer: { tagline: '会自己“说话”的 PDF。', rights: '保留所有权利。' },
     privacy: {
       title: '隐私政策',
-      updated: '最后更新：2025 年 11 月 29 日',
+      updated: '最后更新：2026 年 11 月 29 日',
       intro:
         'SpokenPage 被设计为完全在你的设备上工作。本政策解释这在实践中意味着什么。简短版本：我们不收集任何东西。',
       sections: [
@@ -334,7 +334,7 @@ export const ui = {
     footer: { tagline: '會自己「說話」的 PDF。', rights: '保留所有權利。' },
     privacy: {
       title: '隱私政策',
-      updated: '最後更新：2025 年 11 月 29 日',
+      updated: '最後更新：2026 年 11 月 29 日',
       intro:
         'SpokenPage 被設計為完全在你的裝置上工作。本政策解釋這在實踐中意味著什麼。簡短版本：我們不收集任何東西。',
       sections: [
@@ -456,7 +456,7 @@ export const ui = {
     footer: { tagline: '自分で「読む」PDF。', rights: 'All rights reserved.' },
     privacy: {
       title: 'プライバシーポリシー',
-      updated: '最終更新：2025 年 11 月 29 日',
+      updated: '最終更新：2026 年 11 月 29 日',
       intro:
         'SpokenPage は完全に端末内で動作するよう設計されています。このポリシーはその実際の意味を説明します。要約すると：私たちは何も収集しません。',
       sections: [
@@ -578,7 +578,7 @@ export const ui = {
     footer: { tagline: '스스로 "읽는" PDF.', rights: 'All rights reserved.' },
     privacy: {
       title: '개인정보 처리방침',
-      updated: '최종 업데이트: 2025년 11월 29일',
+      updated: '최종 업데이트: 2026년 11월 29일',
       intro:
         'SpokenPage는 전적으로 기기 안에서 작동하도록 설계되었습니다. 이 방침은 그것이 실제로 무엇을 의미하는지 설명합니다. 요약: 우리는 아무것도 수집하지 않습니다.',
       sections: [
@@ -629,6 +629,15 @@ export function getUi(locale: Locale): Ui {
 }
 
 // hreflang 用语言码（HTML lang 属性与 <link hreflang> 的规范值）
+// og:locale 用 语言_地区 格式（Open Graph 规范），hreflang 才用 zh-Hans/zh-Hant
+export const ogLocale: Record<Locale, string> = {
+  en: 'en_US',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  'zh-hans': 'zh_CN',
+  'zh-tw': 'zh_TW',
+};
+
 export const htmlLang: Record<Locale, string> = {
   en: 'en',
   ja: 'ja',

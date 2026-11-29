@@ -1,0 +1,23 @@
+---
+import { SITE } from '../site';
+
+interface Props {
+  label: string;
+  comingSoon: string;
+}
+const { label, comingSoon } = Astro.props;
+---
+
+{
+  SITE.appStoreUrl ? (
+    <a
+      class="rounded-xl bg-brand-600 px-8 py-3 text-lg font-semibold text-white shadow hover:bg-brand-700"
+      href={SITE.appStoreUrl}
+      rel="noopener"
+    >
+      {label}
+    </a>
+  ) : (
+    <span class="rounded-xl bg-slate-200 px-8 py-3 text-lg font-semibold text-slate-500">{comingSoon}</span>
+  )
+}

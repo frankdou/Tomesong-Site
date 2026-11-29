@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { locales, defaultLocale } from './src/i18n/ui';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -13,9 +14,9 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'ja', 'ko', 'zh-hans', 'zh-tw'],
+    defaultLocale,
+    locales: [...locales],
     // 默认语言不带前缀（/ = 英文完整内容），其余语言 /ja/ /ko/ /zh-hans/ /zh-tw/
-    routing: { prefixDefaultLocals: false },
+    routing: { prefixDefaultLocale: false },
   },
 });

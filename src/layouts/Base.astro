@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../site';
-import { locales, defaultLocale, htmlLang, getUi, type Locale } from '../i18n/ui';
+import { locales, defaultLocale, htmlLang, ogLocale, getUi, type Locale } from '../i18n/ui';
 import '../styles/global.css';
 
 export type PageKind = 'home' | 'privacy' | 'support';
@@ -28,7 +28,7 @@ const alternates = locales.map((l) => ({
   href: urlFor(l),
 }));
 
-const ogLocale = htmlLang[locale].replace('-', '_');
+const ogLocaleTag = ogLocale[locale];
 
 // 结构化数据：WebSite 全站；首页额外 SoftwareApplication + FAQPage
 const websiteLd = JSON.stringify({
@@ -78,8 +78,8 @@ const faqLd = JSON.stringify({
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${SITE.url}/og.jpg`} />
-    <meta property="og:locale" content={ogLocale} />
-    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={htmlLang[l].replace('-', '_')} />)}
+    <meta property="og:locale" content={ogLocaleTag} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.meta.title} />
     <meta name="twitter:description" content={t.meta.description} />
@@ -125,7 +125,7 @@ const faqLd = JSON.stringify({
           <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
           <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.support)}>{t.nav.support}</a>
         </p>
-        <p>© 2025 SpokenPage. {t.footer.rights}</p>
+        <p>© 2026 SpokenPage. {t.footer.rights}</p>
       </div>
     </footer>
   </body>
