@@ -1,6 +1,6 @@
-# SpokenPage 官网
+# FolioChime 官网
 
-SpokenPage(iOS 听书 App)的宣传官网:SEO 优先的静态站,五语言,Cloudflare Pages 部署。
+FolioChime(iOS 听书 App)的宣传官网:SEO 优先的静态站,五语言,Cloudflare Pages 部署。
 
 ## 技术栈
 
@@ -27,11 +27,12 @@ npm run build     # 产物 dist/
 npm run preview   # 本地验证产物
 ```
 
-## 上架日 / 换域名 / 换邮箱
+## 换名 / 上架日 / 换域名 / 换邮箱
 
 全部在 **`src/site.ts`**:
 
 ```ts
+name: 'FolioChime',                                      // 产品名,注入全站五语文案/页眉页脚/SEO
 appStoreUrl: 'https://apps.apple.com/app/idXXXXXXXXXX', // null→真实链接,全站 CTA 变按钮
 contactEmail: '...',                                     // 支持邮箱(用户联系入口)
 ```

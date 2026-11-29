@@ -93,7 +93,7 @@ const faqLd = JSON.stringify({
       <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <a href={hrefFor(locale, pathOf.home)} class="flex items-center gap-2 font-bold text-brand-700">
           <img src="/apple-touch-icon.png" alt="" width="28" height="28" class="rounded-md" />
-          SpokenPage
+          {SITE.name}
         </a>
         <div class="flex items-center gap-4 text-sm">
           <a class="text-slate-600 hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
@@ -124,7 +124,7 @@ const faqLd = JSON.stringify({
           <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
           <a class="hover:text-brand-700" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
         </p>
-        <p>© 2026 SpokenPage. {t.footer.rights}</p>
+        <p>© 2026 {SITE.name}. {t.footer.rights}</p>
       </div>
     </footer>
   </body>

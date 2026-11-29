@@ -17,6 +17,6 @@
   - 若购买自定义域名:改 `astro.config.ts` 的 `SITE_URL`(或设 `SITE_URL` 环境变量)+ `public/robots.txt` 的 sitemap 地址
 
 - [ ] **上架前:核实名称与补齐法律声明**
-  - **商标核实**:App Store 已存在 "Audio Books - Spokenpages"(开发者 ICarta Ltd,2023 年上线),与 "SpokenPage" 仅差一个 s 且同为图书/有声书类目。上架前做正式商标检索,必要时咨询律师。
-  - **版权主体**:页脚现为 `© 2026 SpokenPage`(产品名)。确认版权权利人署名(公司全称或个人名),确认后更新页脚 © 行。
+  - **商标核实**:原名 SpokenPage 与 App Store 在架的 "Audio Books - Spokenpages"(开发者 ICarta Ltd,2023 年上线)仅差一个 s 且同为图书/有声书类目;2026-11-29 已更名为 FolioChime(网络重名核查零命中,候选含 FolioChime/QuireTone/LeafMurmur 等)。上架前仍需做正式商标检索(USPTO / 中国商标网,第 9、42 类),必要时咨询律师。
+  - **版权主体**:页脚现为 `© 2026 FolioChime`(产品名,改 `src/site.ts` 的 `name` 即全站生效)。确认版权权利人署名(公司全称或个人名),确认后更新页脚 © 行。
   - **使用条款**:站点目前只有隐私政策。若 App 后续引入内购,苹果通常要求提供 EULA(可用苹果标准 EULA);届时新增 Terms 页并接入导航/页脚。

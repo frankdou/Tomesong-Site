@@ -20,14 +20,14 @@ const t = getUi(locale);
 const useZh = locale === 'zh-hans' || locale === 'zh-tw';
 const shots = useZh
   ? [
-      { img: shotZh1, alt: 'SpokenPage 书架' },
-      { img: shotZh2, alt: 'SpokenPage 阅读页逐句高亮' },
-      { img: shotZh3, alt: 'SpokenPage 播放条' },
+      { img: shotZh1, alt: `${SITE.name} 书架` },
+      { img: shotZh2, alt: `${SITE.name} 阅读页逐句高亮` },
+      { img: shotZh3, alt: `${SITE.name} 播放条` },
     ]
   : [
-      { img: shotEn1, alt: 'SpokenPage bookshelf' },
-      { img: shotEn2, alt: 'SpokenPage reader with sentence highlighting' },
-      { img: shotEn3, alt: 'SpokenPage playing bar' },
+      { img: shotEn1, alt: `${SITE.name} bookshelf` },
+      { img: shotEn2, alt: `${SITE.name} reader with sentence highlighting` },
+      { img: shotEn3, alt: `${SITE.name} playing bar` },
     ];
 ---
 

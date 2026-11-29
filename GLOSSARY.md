@@ -4,7 +4,7 @@
 
 ## 词表
 
-- **SpokenPage** — 被宣传的 iOS 应用:上传 PDF → 解析成排版整齐的书 → 朗读/阅读。开发仓库为 `frankdou/SpokenPage`。
+- **FolioChime** — 被宣传的 iOS 应用:上传 PDF → 解析成排版整齐的书 → 朗读/阅读。2026-11-29 由 SpokenPage 更名(原名与 App Store 在架 "Spokenpages" 撞名);开发仓库仍为 `frankdou/SpokenPage`。
 - **Listing copy(上架文案)** — 为 App Store Connect 准备的名称/副标题/宣传文本/关键词(见开发仓库 `docs/appstore-listing*.md`)。本站文案以它为骨架复用。
 - **Default locale(默认语言)** — 根路径 `/` 呈现的语言,当前为**英文**。其余四种语言使用目录前缀。
 - **Locale route(语言路由)** — 五语言的目录式 URL:`/`(英文)、`/ja/`、`/ko/`、`/zh-hans/`、`/zh-tw/`。每种语言下同一组页面(home / privacy)。
