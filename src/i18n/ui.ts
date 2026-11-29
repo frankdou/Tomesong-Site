@@ -23,7 +23,7 @@ export const ui = {
       subtitle:
         'SpokenPage turns any PDF into a clean, readable book and reads it to you with natural voices. Perfect for commutes, chores, and resting your eyes.',
       primaryCta: 'Get SpokenPage',
-      note: 'Free · Works offline · iPhone & iPad',
+      note: 'Works offline · iPhone & iPad',
     },
     features: {
       title: 'Why SpokenPage',
@@ -72,7 +72,7 @@ export const ui = {
         },
         {
           q: 'How much does it cost?',
-          a: 'SpokenPage is free, with no ads and no in-app purchases.',
+          a: 'Pricing will be announced at launch.',
         },
         {
           q: 'Is there an Android version?',
@@ -146,7 +146,7 @@ export const ui = {
       subtitle:
         '上传一本 PDF，几分钟变成排版整齐的书，点一下就开始听。通勤、做家务、闭目养神，把书“读”给你听。',
       primaryCta: '获取 SpokenPage',
-      note: '免费 · 可离线 · iPhone 与 iPad',
+      note: '可离线 · iPhone 与 iPad',
     },
     features: {
       title: '为什么选 SpokenPage',
@@ -195,7 +195,7 @@ export const ui = {
         },
         {
           q: '收费吗？',
-          a: 'SpokenPage 免费，无广告、无内购。',
+          a: '价格将在上线时公布。',
         },
         {
           q: '有 Android 版吗？',
@@ -268,7 +268,7 @@ export const ui = {
       subtitle:
         '上傳一本 PDF，幾分鐘變成排版整齊的書，點一下就開始聽。通勤、做家務、閉目養神，把書「讀」給你聽。',
       primaryCta: '取得 SpokenPage',
-      note: '免費 · 可離線 · iPhone 與 iPad',
+      note: '可離線 · iPhone 與 iPad',
     },
     features: {
       title: '為什麼選 SpokenPage',
@@ -317,7 +317,7 @@ export const ui = {
         },
         {
           q: '收費嗎？',
-          a: 'SpokenPage 免費，無廣告、無內購。',
+          a: '價格將於上線時公布。',
         },
         {
           q: '有 Android 版嗎？',
@@ -390,7 +390,7 @@ export const ui = {
       subtitle:
         'SpokenPage はどんな PDF ても、きれいに組版された「本」に組み直し、自然な音声で読み上げます。通勤や家事の間、目を休めたいときに。',
       primaryCta: 'SpokenPage を入手',
-      note: '無料 · オフライン対応 · iPhone と iPad',
+      note: 'オフライン対応 · iPhone と iPad',
     },
     features: {
       title: 'SpokenPage が選ばれる理由',
@@ -439,7 +439,7 @@ export const ui = {
         },
         {
           q: '料金は？',
-          a: 'SpokenPage は無料です。広告もアプリ内課金もありません。',
+          a: '料金は公開時に発表します。',
         },
         {
           q: 'Android 版は？',
@@ -512,7 +512,7 @@ export const ui = {
       subtitle:
         'SpokenPage는 어떤 PDF든 깔끔하게 조판된 책으로 다듬고, 자연스러운 음성으로 읽어줍니다. 출퇴근길, 집안일, 눈을 쉬게 하고 싶을 때.',
       primaryCta: 'SpokenPage 받기',
-      note: '무료 · 오프라인 지원 · iPhone과 iPad',
+      note: '오프라인 지원 · iPhone과 iPad',
     },
     features: {
       title: 'SpokenPage를 선택하는 이유',
@@ -561,7 +561,7 @@ export const ui = {
         },
         {
           q: '유료인가요?',
-          a: 'SpokenPage는 무료이며 광고와 인앱 결제가 없습니다.',
+          a: '가격은 출시 때 공개됩니다.',
         },
         {
           q: 'Android 버전은요?',
