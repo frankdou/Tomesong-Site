@@ -3,20 +3,31 @@ import { Image } from 'astro:assets';
 import { SITE } from '../site';
 import type { Locale } from '../i18n/ui';
 import { getUi } from '../i18n/ui';
-import shot1 from '../assets/01_bookshelf.png';
-import shot2 from '../assets/02_reader.png';
-import shot3 from '../assets/03_playing.png';
+// 截图语言与页面语言匹配：中文页用中文 UI 截图，其余（en/ja/ko）用英文 UI 截图
+import shotZh1 from '../assets/01_bookshelf.png';
+import shotZh2 from '../assets/02_reader.png';
+import shotZh3 from '../assets/03_playing.png';
+import shotEn1 from '../assets/en/01_bookshelf.png';
+import shotEn2 from '../assets/en/02_reader.png';
+import shotEn3 from '../assets/en/03_playing.png';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = getUi(locale);
-const shots = [
-  { img: shot1, alt: 'SpokenPage bookshelf' },
-  { img: shot2, alt: 'SpokenPage reader with sentence highlighting' },
-  { img: shot3, alt: 'SpokenPage playing bar' },
-];
+const useZh = locale === 'zh-hans' || locale === 'zh-tw';
+const shots = useZh
+  ? [
+      { img: shotZh1, alt: 'SpokenPage 书架' },
+      { img: shotZh2, alt: 'SpokenPage 阅读页逐句高亮' },
+      { img: shotZh3, alt: 'SpokenPage 播放条' },
+    ]
+  : [
+      { img: shotEn1, alt: 'SpokenPage bookshelf' },
+      { img: shotEn2, alt: 'SpokenPage reader with sentence highlighting' },
+      { img: shotEn3, alt: 'SpokenPage playing bar' },
+    ];
 ---
 
 <section class="bg-gradient-to-b from-brand-50 to-white">
