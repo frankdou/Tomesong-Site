@@ -1,0 +1,133 @@
+---
+import { SITE } from '../site';
+import { locales, defaultLocale, htmlLang, getUi, type Locale } from '../i18n/ui';
+import '../styles/global.css';
+
+export type PageKind = 'home' | 'privacy' | 'support';
+
+const pathOf: Record<PageKind, string> = { home: '/', privacy: '/privacy/', support: '/support/' };
+
+interface Props {
+  locale: Locale;
+  page: PageKind;
+}
+
+const { locale, page } = Astro.props;
+const t = getUi(locale);
+const path = pathOf[page];
+
+// URL 构造：默认语言无前缀，其余 /<locale><path>
+const urlFor = (l: Locale) =>
+  l === defaultLocale ? SITE.url + path : `${SITE.url}/${l}${path}`;
+
+const canonical = urlFor(locale);
+
+// hreflang：五语言互指 + x-default 指默认语言（英文）
+const alternates = locales.map((l) => ({
+  lang: htmlLang[l],
+  href: urlFor(l),
+}));
+
+const ogLocale = htmlLang[locale].replace('-', '_');
+
+// 结构化数据：WebSite 全站；首页额外 SoftwareApplication + FAQPage
+const websiteLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: htmlLang[locale],
+});
+
+const appLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.name,
+  applicationCategory: 'BookApplication',
+  operatingSystem: 'iOS',
+  description: t.meta.description,
+  inLanguage: htmlLang[locale],
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+});
+
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={urlFor(defaultLocale)} />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.url}/og.jpg`} />
+    <meta property="og:locale" content={ogLocale} />
+    {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={htmlLang[l].replace('-', '_')} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={`${SITE.url}/og.jpg`} />
+    <script type="application/ld+json" set:html={websiteLd} />
+    {page === 'home' && <script type="application/ld+json" set:html={appLd} />}
+    {page === 'home' && <script type="application/ld+json" set:html={faqLd} />}
+  </head>
+  <body class="bg-white text-slate-800 antialiased">
+    <header class="sticky top-0 z-10 border-b border-slate-100 bg-white/80 backdrop-blur">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+        <a href={urlFor(locale)} class="flex items-center gap-2 font-bold text-brand-700">
+          <img src="/apple-touch-icon.png" alt="" width="28" height="28" class="rounded-md" />
+          SpokenPage
+        </a>
+        <div class="flex items-center gap-4 text-sm">
+          <a class="text-slate-600 hover:text-brand-700" href={SITE.url + pathOf.privacy}>{t.nav.privacy}</a>
+          <a class="text-slate-600 hover:text-brand-700" href={SITE.url + pathOf.support}>{t.nav.support}</a>
+          <details class="relative">
+            <summary class="cursor-pointer list-none rounded-md px-2 py-1 text-slate-600 hover:bg-brand-50">{htmlLang[locale]}</summary>
+            <ul class="absolute right-0 mt-1 w-44 rounded-lg border border-slate-100 bg-white py-1 shadow-lg">
+              {locales.map((l) => (
+                <li>
+                  <a class="block px-3 py-1.5 text-slate-600 hover:bg-brand-50" href={urlFor(l)} hreflang={htmlLang[l]}>
+                    {{ en: 'English', ja: '日本語', ko: '한국어', 'zh-hans': '简体中文', 'zh-tw': '繁體中文' }[l]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-100 py-8">
+      <div class="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 text-sm text-slate-500">
+        <p>{t.footer.tagline}</p>
+        <p class="flex gap-4">
+          <a class="hover:text-brand-700" href={SITE.url + pathOf.privacy}>{t.nav.privacy}</a>
+          <a class="hover:text-brand-700" href={SITE.url + pathOf.support}>{t.nav.support}</a>
+        </p>
+        <p>© 2025 SpokenPage. {t.footer.rights}</p>
+      </div>
+    </footer>
+  </body>
+</html>

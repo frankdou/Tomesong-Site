@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../i18n/ui';
+import { getUi } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getUi(locale);
+---
+
+<article class="mx-auto max-w-3xl px-4 py-14">
+  <h1 class="text-3xl font-bold text-slate-900">{t.privacy.title}</h1>
+  <p class="mt-1 text-sm text-slate-400">{t.privacy.updated}</p>
+  <p class="mt-6 leading-relaxed text-slate-600">{t.privacy.intro}</p>
+  <div class="mt-10 space-y-8">
+    {t.privacy.sections.map((s) => (
+      <section>
+        <h2 class="font-bold text-slate-900">{s.h}</h2>
+        <p class="mt-2 leading-relaxed text-slate-600">{s.p}</p>
+      </section>
+    ))}
+  </div>
+</article>

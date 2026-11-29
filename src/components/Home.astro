@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { SITE } from '../site';
+import type { Locale } from '../i18n/ui';
+import { getUi } from '../i18n/ui';
+import shot1 from '../assets/01_bookshelf.png';
+import shot2 from '../assets/02_reader.png';
+import shot3 from '../assets/03_playing.png';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getUi(locale);
+const shots = [
+  { img: shot1, alt: 'SpokenPage bookshelf' },
+  { img: shot2, alt: 'SpokenPage reader with sentence highlighting' },
+  { img: shot3, alt: 'SpokenPage playing bar' },
+];
+---
+
+<section class="bg-gradient-to-b from-brand-50 to-white">
+  <div class="mx-auto max-w-5xl px-4 py-20 text-center">
+    <p class="mb-3 inline-block rounded-full bg-brand-100 px-3 py-1 text-sm font-medium text-brand-700">{t.hero.badge}</p>
+    <h1 class="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">{t.hero.title}</h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-slate-600">{t.hero.subtitle}</p>
+    <div class="mt-8 flex flex-col items-center gap-3">
+      {
+        SITE.appStoreUrl ? (
+          <a class="rounded-xl bg-brand-600 px-8 py-3 text-lg font-semibold text-white shadow hover:bg-brand-700" href={SITE.appStoreUrl} rel="noopener">
+            {t.hero.primaryCta}
+          </a>
+        ) : (
+          <span class="rounded-xl bg-slate-200 px-8 py-3 text-lg font-semibold text-slate-500">{t.cta.comingSoon}</span>
+        )
+      }
+      <p class="text-sm text-slate-500">{t.hero.note}</p>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-5xl px-4 py-16">
+  <h2 class="text-center text-3xl font-bold text-slate-900">{t.features.title}</h2>
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {t.features.items.map((f) => (
+      <div class="rounded-2xl border border-slate-100 bg-slate-50/60 p-6">
+        <h3 class="font-bold text-slate-900">{f.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.desc}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="bg-slate-50 py-16">
+  <div class="mx-auto max-w-5xl px-4">
+    <h2 class="text-center text-3xl font-bold text-slate-900">{t.screenshots.title}</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {shots.map((s) => (
+        <Image src={s.img} alt={s.alt} width={440} height={956} class="mx-auto rounded-2xl border border-slate-200 shadow-lg" loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-3xl px-4 py-16">
+  <h2 class="text-center text-3xl font-bold text-slate-900">{t.faq.title}</h2>
+  <div class="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-100">
+    {t.faq.items.map((f) => (
+      <details class="group p-5">
+        <summary class="cursor-pointer list-none font-semibold text-slate-900 marker:hidden">{f.q}</summary>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<section class="bg-gradient-to-b from-brand-50 to-white py-16">
+  <div class="mx-auto max-w-3xl px-4 text-center">
+    <h2 class="text-3xl font-bold text-slate-900">{t.cta.title}</h2>
+    <p class="mt-3 text-slate-600">{t.cta.body}</p>
+    <div class="mt-8 flex flex-col items-center gap-3">
+      {
+        SITE.appStoreUrl ? (
+          <a class="rounded-xl bg-brand-600 px-8 py-3 text-lg font-semibold text-white shadow hover:bg-brand-700" href={SITE.appStoreUrl} rel="noopener">
+            {t.hero.primaryCta}
+          </a>
+        ) : (
+          <span class="rounded-xl bg-slate-200 px-8 py-3 text-lg font-semibold text-slate-500">{t.cta.comingSoon}</span>
+        )
+      }
+      <p class="text-sm text-slate-400">{t.cta.androidNote}</p>
+    </div>
+  </div>
+</section>
