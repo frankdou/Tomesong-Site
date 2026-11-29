@@ -16,9 +16,9 @@ const { locale, page } = Astro.props;
 const t = getUi(locale);
 const path = pathOf[page];
 
-// URL 构造：默认语言无前缀，其余 /<locale><path>
-const urlFor = (l: Locale) =>
-  l === defaultLocale ? SITE.url + path : `${SITE.url}/${l}${path}`;
+// 站内链接一律用相对路径（dev/preview 与任意域名下都可点）；绝对 URL 只用于 canonical/hreflang/og/sitemap。
+const hrefFor = (l: Locale, p: string) => (l === defaultLocale ? p : `/${l}${p}`);
+const urlFor = (l: Locale) => SITE.url + hrefFor(l, path);
 
 const canonical = urlFor(locale);
 
@@ -92,19 +92,19 @@ const faqLd = JSON.stringify({
   <body class="bg-white text-slate-800 antialiased">
     <header class="sticky top-0 z-10 border-b border-slate-100 bg-white/80 backdrop-blur">
       <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <a href={urlFor(locale)} class="flex items-center gap-2 font-bold text-brand-700">
+        <a href={hrefFor(locale, pathOf.home)} class="flex items-center gap-2 font-bold text-brand-700">
           <img src="/apple-touch-icon.png" alt="" width="28" height="28" class="rounded-md" />
           SpokenPage
         </a>
         <div class="flex items-center gap-4 text-sm">
-          <a class="text-slate-600 hover:text-brand-700" href={SITE.url + pathOf.privacy}>{t.nav.privacy}</a>
-          <a class="text-slate-600 hover:text-brand-700" href={SITE.url + pathOf.support}>{t.nav.support}</a>
+          <a class="text-slate-600 hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
+          <a class="text-slate-600 hover:text-brand-700" href={hrefFor(locale, pathOf.support)}>{t.nav.support}</a>
           <details class="relative">
             <summary class="cursor-pointer list-none rounded-md px-2 py-1 text-slate-600 hover:bg-brand-50">{htmlLang[locale]}</summary>
             <ul class="absolute right-0 mt-1 w-44 rounded-lg border border-slate-100 bg-white py-1 shadow-lg">
               {locales.map((l) => (
                 <li>
-                  <a class="block px-3 py-1.5 text-slate-600 hover:bg-brand-50" href={urlFor(l)} hreflang={htmlLang[l]}>
+                  <a class="block px-3 py-1.5 text-slate-600 hover:bg-brand-50" href={hrefFor(l, path)} hreflang={htmlLang[l]}>
                     {{ en: 'English', ja: '日本語', ko: '한국어', 'zh-hans': '简体中文', 'zh-tw': '繁體中文' }[l]}
                   </a>
                 </li>
@@ -123,8 +123,8 @@ const faqLd = JSON.stringify({
       <div class="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 text-sm text-slate-500">
         <p>{t.footer.tagline}</p>
         <p class="flex gap-4">
-          <a class="hover:text-brand-700" href={SITE.url + pathOf.privacy}>{t.nav.privacy}</a>
-          <a class="hover:text-brand-700" href={SITE.url + pathOf.support}>{t.nav.support}</a>
+          <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
+          <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.support)}>{t.nav.support}</a>
         </p>
         <p>© 2025 SpokenPage. {t.footer.rights}</p>
       </div>
