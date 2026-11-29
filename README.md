@@ -12,7 +12,8 @@ Astro 5 + Tailwind 4 + @astrojs/sitemap。默认**零客户端 JS**,产物纯静
 |---|---|
 | 落地页(hero/功能/截图/FAQ/下载) | `/` `/ja/` `/ko/` `/zh-hans/` `/zh-tw/` |
 | 隐私政策 | `/privacy/` + 各语言 |
-| 支持 | `/support/` + 各语言 |
+
+联系邮箱放在全站页脚(`src/site.ts` 的 `contactEmail`)。
 
 - 根路径 `/` = **英文**完整内容;hreflang 五语互指 + x-default;见 `docs/adr/0002`。
 - 文案源:`src/i18n/ui.ts`(en 为类型基准;zh-Hans 复用 App Store listing,j/k 初译待母语者审)。
@@ -32,7 +33,7 @@ npm run preview   # 本地验证产物
 
 ```ts
 appStoreUrl: 'https://apps.apple.com/app/idXXXXXXXXXX', // null→真实链接,全站 CTA 变按钮
-contactEmail: '...',                                     // 占位邮箱换成真的
+contactEmail: '...',                                     // 支持邮箱(用户联系入口)
 ```
 
 换自定义域名:改 `astro.config.ts` 的 `SITE_URL`(或设 `SITE_URL` 环境变量)+ `public/robots.txt` 里的 sitemap 地址,push 即全站 canonical/hreflang/sitemap 生效。
@@ -61,7 +62,7 @@ src/
 ├── i18n/ui.ts        # 五语言文案(唯一文案源)
 ├── site.ts           # 站点配置(上架链接/邮箱/域名)
 ├── layouts/Base.astro# SEO 头(canonical/hreflang/JSON-LD/og)+导航+页脚
-├── components/       # Home / Privacy / Support 内容组件
+├── components/       # Home / Privacy 内容组件
 └── pages/            # 根=en,[lang]/=其余四语言
 GLOSSARY.md           # 领域词汇
 docs/adr/             # 架构决策(选型/路由/CTA 占位)

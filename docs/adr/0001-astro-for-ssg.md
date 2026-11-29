@@ -23,7 +23,7 @@ Astro 5 + Tailwind 4(`@tailwindcss/vite`)+ `@astrojs/sitemap`。
 - **i18n 路由内置**:五语言目录式路由是框架原生能力,不需要自造。
 - **SEO 配件现成**:sitemap 集成、astro:assets 图片优化(截图 585KB→33KB webp)、组件化 head 管理。
 - **Cloudflare Pages 官方适配**:preset 即 Astro,零额外配置。
-- 手写 HTML 在"3 页型 × 5 语言"的组合下维护成本立刻失控(文案改动要人肉同步 15 份)。
+- 手写 HTML 在多页面 × 5 语言的组合下维护成本立刻失控(文案改动要人肉同步到每个语言版本)。
 
 ## 后果
 

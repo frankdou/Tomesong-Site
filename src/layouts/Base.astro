@@ -3,9 +3,9 @@ import { SITE } from '../site';
 import { locales, defaultLocale, htmlLang, ogLocale, getUi, type Locale } from '../i18n/ui';
 import '../styles/global.css';
 
-export type PageKind = 'home' | 'privacy' | 'support';
+export type PageKind = 'home' | 'privacy';
 
-const pathOf: Record<PageKind, string> = { home: '/', privacy: '/privacy/', support: '/support/' };
+const pathOf: Record<PageKind, string> = { home: '/', privacy: '/privacy/' };
 
 interface Props {
   locale: Locale;
@@ -97,7 +97,6 @@ const faqLd = JSON.stringify({
         </a>
         <div class="flex items-center gap-4 text-sm">
           <a class="text-slate-600 hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
-          <a class="text-slate-600 hover:text-brand-700" href={hrefFor(locale, pathOf.support)}>{t.nav.support}</a>
           <details class="relative">
             <summary class="cursor-pointer list-none rounded-md px-2 py-1 text-slate-600 hover:bg-brand-50">{htmlLang[locale]}</summary>
             <ul class="absolute right-0 mt-1 w-44 rounded-lg border border-slate-100 bg-white py-1 shadow-lg">
@@ -123,7 +122,7 @@ const faqLd = JSON.stringify({
         <p>{t.footer.tagline}</p>
         <p class="flex gap-4">
           <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
-          <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.support)}>{t.nav.support}</a>
+          <a class="hover:text-brand-700" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
         </p>
         <p>© 2026 SpokenPage. {t.footer.rights}</p>
       </div>

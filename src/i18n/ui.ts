@@ -16,7 +16,7 @@ export const ui = {
       description:
         'Upload a PDF, get a clean, typeset book in minutes, and start listening with one tap. Everything runs on your device — no servers, no uploads.',
     },
-    nav: { home: 'Home', privacy: 'Privacy', support: 'Support' },
+    nav: { home: 'Home', privacy: 'Privacy' },
     hero: {
       badge: 'Listen to your PDFs',
       title: 'Your PDFs, read aloud.',
@@ -91,7 +91,7 @@ export const ui = {
       title: 'Privacy Policy',
       updated: 'Last updated: November 29, 2026',
       intro:
-        'SpokenPage is built to work entirely on your device. This policy explains what that means in practice. The short version: we do not collect anything.',
+        'SpokenPage is built to work entirely on your device. This policy explains what that means in practice. The short version: we do not collect anything. This policy covers the current version; if future versions change how the app works, this page will be updated.',
       sections: [
         {
           h: 'What SpokenPage does',
@@ -119,17 +119,9 @@ export const ui = {
         },
         {
           h: 'Changes and contact',
-          p: 'If this policy changes, the updated version will be published on this page. Questions? Contact us at the email on the Support page.',
+          p: 'If this policy changes, the updated version will be published on this page. Questions? Contact us at the email address in the page footer.',
         },
       ],
-    },
-    support: {
-      title: 'Support',
-      intro:
-        'Questions, bug reports, feedback — we read everything. The fastest way to reach us is email.',
-      emailLabel: 'Email us at',
-      faqHint: 'Many common questions are answered on the home page FAQ.',
-      soon: 'SpokenPage is not on the App Store yet — coming soon. Stay tuned.',
     },
   },
 
@@ -139,7 +131,7 @@ export const ui = {
       description:
         '上传一本 PDF，几分钟变成排版整齐的书，点一下就开始听。全程在设备本地完成，不上传服务器。',
     },
-    nav: { home: '首页', privacy: '隐私', support: '支持' },
+    nav: { home: '首页', privacy: '隐私' },
     hero: {
       badge: 'PDF 听书',
       title: '把你的 PDF，变成会说话的书',
@@ -214,7 +206,7 @@ export const ui = {
       title: '隐私政策',
       updated: '最后更新：2026 年 11 月 29 日',
       intro:
-        'SpokenPage 被设计为完全在你的设备上工作。本政策解释这在实践中意味着什么。简短版本：我们不收集任何东西。',
+        'SpokenPage 被设计为完全在你的设备上工作。本政策解释这在实践中意味着什么。简短版本：我们不收集任何东西。本政策适用于当前版本；若未来版本改变工作方式，我们将更新本页。',
       sections: [
         {
           h: 'SpokenPage 做什么',
@@ -242,16 +234,9 @@ export const ui = {
         },
         {
           h: '变更与联系',
-          p: '政策如有变更，将在本页发布更新版本。有问题请通过支持页的邮箱联系我们。',
+          p: '政策如有变更，将在本页发布更新版本。有问题请通过页脚的邮箱联系我们。',
         },
       ],
-    },
-    support: {
-      title: '支持',
-      intro: '问题、bug 反馈、建议——我们都会看。最快的联系方式是邮件。',
-      emailLabel: '发邮件至',
-      faqHint: '很多常见问题在首页 FAQ 已有解答。',
-      soon: 'SpokenPage 尚未上架 App Store——即将上线，敬请期待。',
     },
   },
 
@@ -261,7 +246,7 @@ export const ui = {
       description:
         '上傳一本 PDF，幾分鐘變成排版整齊的書，點一下就開始聽。全程在裝置本機完成，不上傳伺服器。',
     },
-    nav: { home: '首頁', privacy: '隱私', support: '支援' },
+    nav: { home: '首頁', privacy: '隱私' },
     hero: {
       badge: 'PDF 聽書',
       title: '把你的 PDF，變成會說話的書',
@@ -336,7 +321,7 @@ export const ui = {
       title: '隱私政策',
       updated: '最後更新：2026 年 11 月 29 日',
       intro:
-        'SpokenPage 被設計為完全在你的裝置上工作。本政策解釋這在實踐中意味著什麼。簡短版本：我們不收集任何東西。',
+        'SpokenPage 被設計為完全在你的裝置上工作。本政策解釋這在實踐中意味著什麼。簡短版本：我們不收集任何東西。本政策適用於目前版本；若未來版本改變運作方式，我們將更新本頁。',
       sections: [
         {
           h: 'SpokenPage 做什麼',
@@ -364,16 +349,9 @@ export const ui = {
         },
         {
           h: '變更與聯絡',
-          p: '政策如有變更，將在本頁發布更新版本。有問題請透過支援頁的信箱聯絡我們。',
+          p: '政策如有變更，將在本頁發布更新版本。有問題請透過頁尾的信箱聯絡我們。',
         },
       ],
-    },
-    support: {
-      title: '支援',
-      intro: '問題、bug 回饋、建議——我們都會看。最快的聯絡方式是郵件。',
-      emailLabel: '寄信至',
-      faqHint: '很多常見問題在首頁 FAQ 已有解答。',
-      soon: 'SpokenPage 尚未上架 App Store——即將上線，敬請期待。',
     },
   },
 
@@ -383,7 +361,7 @@ export const ui = {
       description:
         'PDF をアップロードすると、数分で整った組版の本になり、ワンタップで読み上げ開始。すべて端末内で完結し、サーバーへのアップロードはありません。',
     },
-    nav: { home: 'ホーム', privacy: 'プライバシー', support: 'サポート' },
+    nav: { home: 'ホーム', privacy: 'プライバシー' },
     hero: {
       badge: 'PDF 読み上げ',
       title: 'あなたの PDF が、読み上げてくれる本に。',
@@ -458,7 +436,7 @@ export const ui = {
       title: 'プライバシーポリシー',
       updated: '最終更新：2026 年 11 月 29 日',
       intro:
-        'SpokenPage は完全に端末内で動作するよう設計されています。このポリシーはその実際の意味を説明します。要約すると：私たちは何も収集しません。',
+        'SpokenPage は完全に端末内で動作するよう設計されています。このポリシーはその実際の意味を説明します。要約すると：私たちは何も収集しません。本ポリシーは現在のバージョンに適用され、今後のバージョンで動作が変わる場合は本ページを更新します。',
       sections: [
         {
           h: 'SpokenPage の動作',
@@ -486,16 +464,9 @@ export const ui = {
         },
         {
           h: '変更と連絡先',
-          p: 'このポリシーを変更する場合は、本ページに更新版を掲載します。ご質問はサポートページのメールアドレスまで。',
+          p: 'このポリシーを変更する場合は、本ページに更新版を掲載します。ご質問はページ下部のメールアドレスまで。',
         },
       ],
-    },
-    support: {
-      title: 'サポート',
-      intro: 'ご質問・バグ報告・フィードバックはすべて目を通します。最速の連絡手段はメールです。',
-      emailLabel: 'メールアドレス',
-      faqHint: 'よくある質問の多くはトップページの FAQ に記載されています。',
-      soon: 'SpokenPage はまだ App Store にありません——近日公開予定です。',
     },
   },
 
@@ -505,7 +476,7 @@ export const ui = {
       description:
         'PDF를 올리면 몇 분 만에 깔끔하게 조판된 책이 되고, 한 번 탭으로 듣기 시작합니다. 모든 처리가 기기 안에서 이루어지며 서버 업로드가 없습니다.',
     },
-    nav: { home: '홈', privacy: '개인정보', support: '지원' },
+    nav: { home: '홈', privacy: '개인정보' },
     hero: {
       badge: 'PDF 오디오북',
       title: '당신의 PDF가, 읽어주는 책이 됩니다.',
@@ -580,7 +551,7 @@ export const ui = {
       title: '개인정보 처리방침',
       updated: '최종 업데이트: 2026년 11월 29일',
       intro:
-        'SpokenPage는 전적으로 기기 안에서 작동하도록 설계되었습니다. 이 방침은 그것이 실제로 무엇을 의미하는지 설명합니다. 요약: 우리는 아무것도 수집하지 않습니다.',
+        'SpokenPage는 전적으로 기기 안에서 작동하도록 설계되었습니다. 이 방침은 그것이 실제로 무엇을 의미하는지 설명합니다. 요약: 우리는 아무것도 수집하지 않습니다. 본 방침은 현재 버전에 적용되며, 향후 버전에서 동작이 변경되면 이 페이지를 업데이트하겠습니다.',
       sections: [
         {
           h: 'SpokenPage가 하는 일',
@@ -608,16 +579,9 @@ export const ui = {
         },
         {
           h: '변경 및 연락처',
-          p: '이 방침이 변경되면 이 페이지에 업데이트됩니다. 질문이 있으면 지원 페이지의 이메일로 연락하세요.',
+          p: '이 방침이 변경되면 이 페이지에 업데이트됩니다. 질문이 있으면 페이지 하단의 이메일로 연락하세요.',
         },
       ],
-    },
-    support: {
-      title: '지원',
-      intro: '질문, 버그 보고, 피드백 — 모두 확인합니다. 가장 빠른 연락 방법은 이메일입니다.',
-      emailLabel: '이메일',
-      faqHint: '많은 질문에 대한 답은 홈페이지 FAQ에 있습니다.',
-      soon: 'SpokenPage는 아직 App Store에 없습니다 — 곧 출시됩니다.',
     },
   },
 } as const;

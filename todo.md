@@ -12,5 +12,11 @@
 - [ ] **App 上架日:填入真实下载链接**
   - `src/site.ts` → `appStoreUrl: 'https://apps.apple.com/app/idXXXXXXXXXX'`(替换 `null`)
   - push 后全站 CTA 自动从"Coming soon"占位变为真实 App Store 按钮
+  - App Store Connect 的 **Support URL** 必填项:填站点首页 URL(页脚有联系邮箱);原 `/support/` 页已删除,勿再填旧路径
   - 顺带考虑:App 设置页加一个"隐私政策"外链入口(指向本站 `/privacy/`,非强制但审核观感好)
   - 若购买自定义域名:改 `astro.config.ts` 的 `SITE_URL`(或设 `SITE_URL` 环境变量)+ `public/robots.txt` 的 sitemap 地址
+
+- [ ] **上架前:核实名称与补齐法律声明**
+  - **商标核实**:App Store 已存在 "Audio Books - Spokenpages"(开发者 ICarta Ltd,2023 年上线),与 "SpokenPage" 仅差一个 s 且同为图书/有声书类目。上架前做正式商标检索,必要时咨询律师。
+  - **版权主体**:页脚现为 `© 2026 SpokenPage`(产品名)。确认版权权利人署名(公司全称或个人名),确认后更新页脚 © 行。
+  - **使用条款**:站点目前只有隐私政策。若 App 后续引入内购,苹果通常要求提供 EULA(可用苹果标准 EULA);届时新增 Terms 页并接入导航/页脚。

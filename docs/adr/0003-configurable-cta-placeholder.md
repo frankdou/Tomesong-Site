@@ -10,7 +10,7 @@ App Store 上架尚未完成(计划一个月内,先有 TestFlight 渠道),但官
 
 - `src/site.ts` 集中管理:`appStoreUrl` / `androidUrl` / `contactEmail` / 站点基域。
 - `appStoreUrl` 为 `null` 时,全站下载按钮渲染为"Coming soon"占位(不可点击的徽标);填入链接后重新构建即变为真实 App Store 按钮。
-- 隐私政策、支持页同批先行发布——它们是 App Store 提交的硬性/强烈建议材料,不依赖 App 上架。
+- 隐私政策同批先行发布——它是 App Store 提交的硬性材料,不依赖 App 上架;联系邮箱放在全站页脚。
 
 ## 理由
 
