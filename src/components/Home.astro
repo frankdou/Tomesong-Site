@@ -6,11 +6,11 @@ import type { Locale } from '../i18n/ui';
 import { getUi } from '../i18n/ui';
 // 截图语言与页面语言匹配：中文页用中文 UI 截图，其余（en/ja/ko）用英文 UI 截图
 import shotZh1 from '../assets/01_bookshelf.png';
-import shotZh2 from '../assets/02_reader.png';
 import shotZh3 from '../assets/03_playing.png';
+import shotZh4 from '../assets/04_toc.png';
 import shotEn1 from '../assets/en/01_bookshelf.png';
-import shotEn2 from '../assets/en/02_reader.png';
 import shotEn3 from '../assets/en/03_playing.png';
+import shotEn4 from '../assets/en/04_toc.png';
 
 interface Props {
   locale: Locale;
@@ -21,13 +21,13 @@ const useZh = locale === 'zh-hans' || locale === 'zh-tw';
 const shots = useZh
   ? [
       { img: shotZh1, alt: `${SITE.name} 书架` },
-      { img: shotZh2, alt: `${SITE.name} 阅读页逐句高亮` },
       { img: shotZh3, alt: `${SITE.name} 播放条` },
+      { img: shotZh4, alt: `${SITE.name} 章节直达：目录、页码一点就跳` },
     ]
   : [
       { img: shotEn1, alt: `${SITE.name} bookshelf` },
-      { img: shotEn2, alt: `${SITE.name} reader with sentence highlighting` },
       { img: shotEn3, alt: `${SITE.name} playing bar` },
+      { img: shotEn4, alt: `${SITE.name} table of contents with one-tap chapter jump` },
     ];
 ---
 
