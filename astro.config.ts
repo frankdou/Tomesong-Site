@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // SITE 基域：先用 Cloudflare Pages 默认域，买自定义域名后只改这里（或用环境变量 CF_PAGES_URL 覆盖）。
 const SITE_URL =
-  process.env.SITE_URL ?? 'https://spokenpage-site.pages.dev';
+  process.env.SITE_URL ?? 'https://foliochime-site.pages.dev';
 
 export default defineConfig({
   site: SITE_URL,

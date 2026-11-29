@@ -1,9 +1,9 @@
 # 官网待办(用户侧)
 
 - [ ] **Cloudflare Pages 连接仓库并部署**
-  - Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选 `frankdou/SpokenPage-Site`
+  - Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选 `frankdou/SpokenPage-Site`;项目名填 `foliochime-site`
   - 构建配置:Framework preset = **Astro**;Build command `npm run build`;Output directory `dist`
-  - 首次部署得到 `https://spokenpage-site.pages.dev`(与 `astro.config.ts` 的 `site` 一致,零配置改动);之后 push 到 master 自动部署
+  - 首次部署得到 `https://foliochime-site.pages.dev`(与 `astro.config.ts` 的 `site` 一致,零配置改动);之后 push 到 master 自动部署
 
 - [ ] **审校 ja / ko / zh-tw 初译文案**
   - 文件:`src/i18n/ui.ts`(按语言分节,直接改对应键值)

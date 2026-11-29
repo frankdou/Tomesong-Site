@@ -4,7 +4,7 @@ export const SITE = {
   // Cloudflare Pages 默认域；换域名：设 SITE_URL 环境变量（与 astro.config.ts 同源）并改 public/robots.txt。
   // import.meta.env 加 ?.：astro.config.ts 会经 src/i18n/ui.ts 间接加载本文件，
   // 纯 Node 下没有 import.meta.env，可选链兜底到默认域。
-  url: import.meta.env?.SITE_URL ?? 'https://spokenpage-site.pages.dev',
+  url: import.meta.env?.SITE_URL ?? 'https://foliochime-site.pages.dev',
   name: 'FolioChime',
   // 支持邮箱：全站页脚联系入口，隐私政策指向此处
   contactEmail: 'douyongqing@gmail.com',

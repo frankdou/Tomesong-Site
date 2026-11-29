@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://spokenpage-site.pages.dev/sitemap-index.xml
+Sitemap: https://foliochime-site.pages.dev/sitemap-index.xml

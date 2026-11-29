@@ -11,4 +11,4 @@
 - **x-default** — hreflang 里指向默认语言(英文)的规范条目,供语言不匹配的搜索用户兜底。
 - **CTA placeholder(下载占位)** — App Store 上架前,下载按钮以"Coming soon"占位;上架后在配置填入真实链接,全站生效。
 - **On-device processing(本地处理)** — App 的核心卖点:PDF 解析、文本转语音、存储全部发生在用户设备上,无服务器无上传。隐私政策的立论基础。
-- **Site base URL(站点基域)** — 生成 canonical/hreflang/sitemap 绝对 URL 的根地址。当前为 Cloudflare Pages 默认域;换自定义域名时只改配置。
+- **Site base URL(站点基域)** — 生成 canonical/hreflang/sitemap 绝对 URL 的根地址。当前为 Cloudflare Pages 默认域 `https://foliochime-site.pages.dev`;换自定义域名时只改配置。

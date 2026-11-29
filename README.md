@@ -41,9 +41,9 @@ contactEmail: '...',                                     // 支持邮箱(用户�
 
 ## 部署(Cloudflare Pages)
 
-1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选 `frankdou/SpokenPage-Site`。
+1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选 `frankdou/SpokenPage-Site`;项目名填 `foliochime-site`(决定默认域 `foliochime-site.pages.dev`)。
 2. 构建配置:Framework preset = **Astro**;Build command `npm run build`;Output `dist`;Node 20+(默认即可)。
-3. 首次部署得到 `https://spokenpage-site.pages.dev`——与 `astro.config.ts` 当前 `site` 一致,无需改配置。
+3. 首次部署得到 `https://foliochime-site.pages.dev`——与 `astro.config.ts` 当前 `site` 一致,无需改配置。
 4. 若分配的域名不同:用上面"换域名"流程改一处即可。
 5. 之后每次 push 到 master 自动部署。
 
