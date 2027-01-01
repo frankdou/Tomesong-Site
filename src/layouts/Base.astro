@@ -1,63 +1,56 @@
 ---
-import { SITE } from '../site';
-import { locales, defaultLocale, htmlLang, ogLocale, getUi, type Locale } from '../i18n/ui';
 import '../styles/global.css';
-
-export type PageKind = 'home' | 'privacy';
-
-const pathOf: Record<PageKind, string> = { home: '/', privacy: '/privacy/' };
+import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import icon from '../assets/icon.png';
+import { Image } from 'astro:assets';
+import { defaultLocale, getCopy, hreflang, htmlLang, languageName, locales, ogLocale, pathFor, type Locale, type Page } from '../i18n';
+import { SITE } from '../site';
 
 interface Props {
   locale: Locale;
-  page: PageKind;
+  page: Page;
+  /** 这一页自己的结构化数据，和全站的放在一起。 */
+  data?: object[];
 }
+const { locale, page, data = [] } = Astro.props;
+const t = getCopy(locale);
+const meta = t.meta[page];
 
-const { locale, page } = Astro.props;
-const t = getUi(locale);
-const path = pathOf[page];
+const url = (l: Locale, p: Page = page) => SITE.url + pathFor(l, p);
+const canonical = url(locale);
+const image = `${SITE.url}/og/${locale}.jpg`;
 
-// 站内链接一律用相对路径（dev/preview 与任意域名下都可点）；绝对 URL 只用于 canonical/hreflang/og/sitemap。
-const hrefFor = (l: Locale, p: string) => (l === defaultLocale ? p : `/${l}${p}`);
-const urlFor = (l: Locale) => SITE.url + hrefFor(l, path);
-
-const canonical = urlFor(locale);
-
-// hreflang：五语言互指 + x-default 指默认语言（英文）
-const alternates = locales.map((l) => ({
-  lang: htmlLang[l],
-  href: urlFor(l),
-}));
-
-const ogLocaleTag = ogLocale[locale];
-
-// 结构化数据：WebSite 全站；首页额外 SoftwareApplication + FAQPage
-const websiteLd = JSON.stringify({
+const graph = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: SITE.url,
-  inLanguage: htmlLang[locale],
-});
-
-const appLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: SITE.name,
-  applicationCategory: 'BookApplication',
-  operatingSystem: 'iOS',
-  description: t.meta.description,
-  inLanguage: htmlLang[locale],
-});
-
-const faqLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: t.faq.items.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-});
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: locales.map((l) => htmlLang[l]) },
+    {
+      '@type': 'WebPage',
+      '@id': canonical,
+      url: canonical,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: htmlLang[locale],
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      ...(page !== 'home' && { dateModified: SITE.legalUpdated }),
+    },
+    ...(page === 'home'
+      ? []
+      : [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: SITE.name, item: url(locale, 'home') },
+              { '@type': 'ListItem', position: 2, name: t.nav[page], item: canonical },
+            ],
+          },
+        ]),
+    ...data,
+  ],
+};
+// 上架后，iPhone 的 Safari 会在页顶显示“在 App Store 打开”
+const appStoreId = SITE.appStore?.match(/id(\d+)/)?.[1];
+const footer = ['support', 'privacy', 'terms'] as const;
 ---
 
 <!doctype html>
@@ -65,66 +58,74 @@ const faqLd = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={urlFor(defaultLocale)} />
-    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    {locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={url(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={url(defaultLocale)} />
+    <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FAFAFC" />
+    {appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${SITE.url}/og.jpg`} />
-    <meta property="og:locale" content={ogLocaleTag} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name}: ${t.hero.title}`} />
+    <meta property="og:locale" content={ogLocale[locale]} />
     {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t.meta.title} />
-    <meta name="twitter:description" content={t.meta.description} />
-    <meta name="twitter:image" content={`${SITE.url}/og.jpg`} />
-    <script type="application/ld+json" set:html={websiteLd} />
-    {page === 'home' && <script type="application/ld+json" set:html={appLd} />}
-    {page === 'home' && <script type="application/ld+json" set:html={faqLd} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
   </head>
-  <body class="bg-white text-slate-800 antialiased">
-    <header class="sticky top-0 z-10 border-b border-slate-100 bg-white/80 backdrop-blur">
-      <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <a href={hrefFor(locale, pathOf.home)} class="flex items-center gap-2 font-bold text-brand-700">
-          <img src="/apple-touch-icon.png" alt="" width="28" height="28" class="rounded-md" />
-          {SITE.name}
-        </a>
-        <div class="flex items-center gap-4 text-sm">
-          <a class="text-slate-600 hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
-          <details class="relative">
-            <summary class="cursor-pointer list-none rounded-md px-2 py-1 text-slate-600 hover:bg-brand-50">{htmlLang[locale]}</summary>
-            <ul class="absolute right-0 mt-1 w-44 rounded-lg border border-slate-100 bg-white py-1 shadow-lg">
-              {locales.map((l) => (
+  <body>
+    <a href="#main" class="sr-only z-20 rounded-lg bg-ink px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3">{t.nav.skip}</a>
+    <header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+      <a href={pathFor(locale, 'home')} class="flex items-center gap-2.5 font-display text-xl font-bold">
+        <Image src={icon} alt="" width={36} height={36} densities={[1, 2, 3]} loading="eager" class="rounded-[9px]" />
+        {SITE.name}
+      </a>
+      <nav class="flex items-center gap-1 text-[0.95rem]">
+        <a href={pathFor(locale, 'support')} class="rounded-full px-3 py-2 hover:bg-control">{t.nav.support}</a>
+        <details class="group relative">
+          <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-full px-3 py-2 hover:bg-control [&::-webkit-details-marker]:hidden">
+            <span class="sr-only">{t.nav.language}: </span>{languageName[locale]}
+            <svg viewBox="0 0 12 8" class="w-2.5 transition-transform group-open:rotate-180" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </summary>
+          <ul class="absolute right-0 z-10 mt-2 w-44 rounded-2xl border border-line bg-sheet p-1.5 shadow-xl">
+            {
+              locales.map((l) => (
                 <li>
-                  <a class="block px-3 py-1.5 text-slate-600 hover:bg-brand-50" href={hrefFor(l, path)} hreflang={htmlLang[l]}>
-                    {{ en: 'English', ja: '日本語', ko: '한국어', 'zh-hans': '简体中文', 'zh-tw': '繁體中文' }[l]}
+                  <a href={pathFor(l, page)} hreflang={hreflang[l]} lang={htmlLang[l]} aria-current={l === locale ? 'page' : undefined} class="block rounded-xl px-3 py-2 hover:bg-control aria-[current]:bg-tint aria-[current]:text-accent">
+                    {languageName[l]}
                   </a>
                 </li>
-              ))}
-            </ul>
-          </details>
-        </div>
+              ))
+            }
+          </ul>
+        </details>
       </nav>
     </header>
 
-    <main>
-      <slot />
-    </main>
+    <main id="main"><slot /></main>
 
-    <footer class="border-t border-slate-100 py-8">
-      <div class="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 text-sm text-slate-500">
-        <p>{t.footer.tagline}</p>
-        <p class="flex gap-4">
-          <a class="hover:text-brand-700" href={hrefFor(locale, pathOf.privacy)}>{t.nav.privacy}</a>
-          <a class="hover:text-brand-700" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
-        </p>
-        <p>© 2026 {SITE.name}. {t.footer.rights}</p>
+    <footer class="mt-20 border-t border-line">
+      <div class="mx-auto grid max-w-6xl gap-8 px-5 py-10 text-[0.95rem] text-soft md:grid-cols-[1fr_auto] md:px-8">
+        <div>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            {footer.map((p) => <li><a href={pathFor(locale, p)} class="hover:text-ink">{t.nav[p]}</a></li>)}
+            <li><a href={`mailto:${SITE.email}`} class="hover:text-ink">{SITE.email}</a></li>
+          </ul>
+          <p class="mt-6">© {SITE.legalUpdated.slice(0, 4)} {SITE.name}</p>
+        </div>
+        <ul class="grid grid-cols-3 gap-x-6 gap-y-2">
+          {locales.map((l) => <li><a href={pathFor(l, page)} hreflang={hreflang[l]} lang={htmlLang[l]} class="hover:text-ink">{languageName[l]}</a></li>)}
+        </ul>
       </div>
     </footer>
   </body>

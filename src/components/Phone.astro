@@ -1,0 +1,31 @@
+---
+// 一台手机的外框加一张截图。外框不照着任何一款手机画，iPhone 和安卓共用。
+import { Picture } from 'astro:assets';
+import type { Locale } from '../i18n';
+import { shot, type Shot } from '../lib/shots';
+
+interface Props {
+  locale: Locale;
+  name: Shot;
+  alt: string;
+  /** 首屏的图马上载入，别的滚到附近才载入。 */
+  eager?: boolean;
+  sizes?: string;
+  class?: string;
+}
+const { locale, name, alt, eager = false, sizes = '300px', class: className } = Astro.props;
+---
+
+<div class:list={['rounded-[2.7rem] bg-ink p-[9px] shadow-[0_24px_60px_-20px_rgb(30_36_51/0.45)]', className]}>
+  <Picture
+    src={shot(locale, name)}
+    alt={alt}
+    formats={['webp']}
+    fallbackFormat="jpg"
+    widths={[300, 450, 600, 786]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class="block h-auto w-full rounded-[2.15rem]"
+  />
+</div>

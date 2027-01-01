@@ -1,0 +1,32 @@
+---
+import Home from '../../components/Home.astro';
+import { getCopy, htmlLang, localePaths, pathFor, type Locale } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props as { locale: Locale };
+const t = getCopy(locale);
+
+const data = [
+  {
+    '@type': 'MobileApplication',
+    '@id': `${SITE.url}/#app`,
+    name: SITE.name,
+    description: t.meta.home.description,
+    url: SITE.url + pathFor(locale, 'home'),
+    image: `${SITE.url}/og/${locale}.jpg`,
+    applicationCategory: 'BookApplication',
+    operatingSystem: 'iOS 15, Android 7',
+    inLanguage: htmlLang[locale],
+    // 下载免费；App 内有一次买断，价格以商店为准，这里不写
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: t.faq.items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+
+<Base locale={locale} page="home" data={data}><Home locale={locale} /></Base>

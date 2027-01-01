@@ -1,31 +1,9 @@
-# ADR 0001:宣传官网选 Astro + Tailwind 做 SSG
+# 0001：用 Astro 和 Tailwind 做静态网站
 
-日期:2026-11-29 · 状态:已接受
+2026-11-29 定，2027-01-01 重做时沿用。
 
-## 背景
+官网只有文字和图片，要让搜索引擎好收录，还要有多种语言。Astro 输出的就是写好内容的 HTML，不用浏览器再运行框架；多语言路由、图片压缩和站点地图都有现成的；Cloudflare Pages 直接支持。
 
-为 SpokenPage(APP)建宣传官网,要求 SEO 友好、五语言、最终以 Cloudflare Pages 部署纯静态资源。
+没选 Next.js，是因为它即使输出静态页也会带上 React。没选手写 HTML，是因为九种语言各四页，改一句话要改九处。
 
-## 备选
-
-1. **Astro + Tailwind**(选定)
-2. Next.js(SSG/ISR,React)
-3. Hugo(Go 模板)
-4. 手写静态 HTML
-
-## 决策
-
-Astro 5 + Tailwind 4(`@tailwindcss/vite`)+ `@astrojs/sitemap`。
-
-## 理由
-
-- **默认零客户端 JS**:宣传站无交互需求,Astro 输出纯 HTML,爬虫与首屏最优;Next 即使 SSG 也会携带 React 运行时。
-- **i18n 路由内置**:五语言目录式路由是框架原生能力,不需要自造。
-- **SEO 配件现成**:sitemap 集成、astro:assets 图片优化(截图 585KB→33KB webp)、组件化 head 管理。
-- **Cloudflare Pages 官方适配**:preset 即 Astro,零额外配置。
-- 手写 HTML 在多页面 × 5 语言的组合下维护成本立刻失控(文案改动要人肉同步到每个语言版本)。
-
-## 后果
-
-- 团队若更熟悉 React/Next 需要适应 `.astro` 单文件组件模型(模板语法接近 JSX,学习成本低)。
-- Node 构建流程引入(开发依赖),产物仍是纯静态。
+页面上只有首页一小段脚本：点首屏的一句话，就从那句接着亮。没有它页面也完整。

@@ -1,70 +1,40 @@
-# FolioChime 官网
+# Tomesong 官网
 
-FolioChime(iOS 听书 App)的宣传官网:SEO 优先的静态站,五语言,Cloudflare Pages 部署。
-
-## 技术栈
-
-Astro 5 + Tailwind 4 + @astrojs/sitemap。默认**零客户端 JS**,产物纯静态。
-
-## 页面与语言
+Tomesong（PDF 听书 App，iPhone 和安卓）的官网。纯静态，九种语言，每种语言四页，部署在 Cloudflare Pages。
 
 | 页面 | 路径 |
 |---|---|
-| 落地页(hero/功能/截图/FAQ/下载) | `/` `/ja/` `/ko/` `/zh-hans/` `/zh-tw/` |
-| 隐私政策 | `/privacy/` + 各语言 |
+| 首页 | `/`、`/zh-hans/`、`/zh-tw/`、`/ja/`、`/ko/`、`/es/`、`/pt/`、`/de/`、`/fr/` |
+| 帮助与联系（商店里填的支持网址） | 上面的路径加 `support/` |
+| 隐私政策（商店里填的隐私政策网址） | 加 `privacy/` |
+| 使用条款 | 加 `terms/` |
 
-联系邮箱放在全站页脚(`src/site.ts` 的 `contactEmail`)。
-
-- 根路径 `/` = **英文**完整内容;hreflang 五语互指 + x-default;见 `docs/adr/0002`。
-- 文案源:`src/i18n/ui.ts`(en 为类型基准;zh-Hans 复用 App Store listing,j/k 初译待母语者审)。
+根路径是英文。名词的意思见 `GLOSSARY.md`，为什么这样做见 `docs/adr/`。
 
 ## 命令
 
 ```bash
 npm install
 npm run dev       # 本地开发
-npm run build     # 产物 dist/
-npm run preview   # 本地验证产物
+npm run check     # 类型检查：哪种语言少写了一项文案，会在这里报错
+npm run build     # 产物在 dist/
+npm run preview   # 看产物
 ```
 
-## 换名 / 上架日 / 换域名 / 换邮箱
+`package.json` 里把 `@astrojs/language-server` 固定在 2.16.3：更新的版本在 `npm run check` 时会出错。
 
-全部在 **`src/site.ts`**:
+## 要改的时候
 
-```ts
-name: 'FolioChime',                                      // 产品名,注入全站五语文案/页眉页脚/SEO
-appStoreUrl: 'https://apps.apple.com/app/idXXXXXXXXXX', // null→真实链接,全站 CTA 变按钮
-contactEmail: '...',                                     // 支持邮箱(用户联系入口)
-```
+- **网站地址、上架链接、联系邮箱、条款日期**：都在 `src/site.ts`，只改这一处。填上商店网址后，“即将上线”会自动变成可以点的按钮。
+- **文案**：`src/i18n/<语言>.ts`。改了隐私政策或使用条款，把 `src/site.ts` 的 `legalUpdated` 一起改掉。
+- **截图和分享图**：`tools/screenshots/run.sh App仓库`，用 App 的代码画出来，九种语言各一套，大约一分钟。要准备什么写在脚本开头。App 的界面改了，就重跑一遍。
+- **截图里的书**：`tools/screenshots/books.json`。只用各国都没有版权的老书原文（作者 1943 年或更早去世，1931 年或更早出版），封面由 `covers.py` 画，不用现成的书封。
 
-换自定义域名:改 `astro.config.ts` 的 `SITE_URL`(或设 `SITE_URL` 环境变量)+ `public/robots.txt` 里的 sitemap 地址,push 即全站 canonical/hreflang/sitemap 生效。
+## 部署（Cloudflare Pages）
 
-## 部署(Cloudflare Pages)
+1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选 `frankdou/Tomesong-Site`，项目名填 `tomesong-site`。
+2. Framework preset 选 Astro，构建命令 `npm run build`，输出文件夹 `dist`。
+3. 分到的地址如果不是 `https://tomesong-site.pages.dev`，改 `src/site.ts` 的 `url` 再推送一次；否则 canonical、站点地图和分享图都会指向错的地址。
+4. 以后推送到 master 就会自动部署。
 
-1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git → 选 `frankdou/SpokenPage-Site`;项目名填 `foliochime-site`(决定默认域 `foliochime-site.pages.dev`)。
-2. 构建配置:Framework preset = **Astro**;Build command `npm run build`;Output `dist`;Node 20+(默认即可)。
-3. 首次部署得到 `https://foliochime-site.pages.dev`——与 `astro.config.ts` 当前 `site` 一致,无需改配置。
-4. 若分配的域名不同:用上面"换域名"流程改一处即可。
-5. 之后每次 push 到 master 自动部署。
-
-## SEO 清单(已内置)
-
-- sitemap(`sitemap-index.xml`,自动) + `robots.txt`
-- 每页 canonical 绝对 URL + hreflang 五语互指 + x-default
-- JSON-LD:WebSite(全站)、SoftwareApplication+FAQPage(首页)
-- og:image(1200×630,`public/og.jpg`)+ twitter card
-- 安全响应头(`public/_headers`)
-- 语义化 HTML、图片自动 webp+懒加载
-
-## 结构
-
-```
-src/
-├── i18n/ui.ts        # 五语言文案(唯一文案源)
-├── site.ts           # 站点配置(上架链接/邮箱/域名)
-├── layouts/Base.astro# SEO 头(canonical/hreflang/JSON-LD/og)+导航+页脚
-├── components/       # Home / Privacy 内容组件
-└── pages/            # 根=en,[lang]/=其余四语言
-GLOSSARY.md           # 领域词汇
-docs/adr/             # 架构决策(选型/路由/CTA 占位)
-```
+这个仓库的 Release `voices` 放着 App 要下载的声音，不要删，也不要改仓库名或设成私有。

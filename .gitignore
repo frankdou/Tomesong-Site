@@ -3,3 +3,6 @@ dist
 .astro
 .DS_Store
 .workbuddy/
+
+# 截图脚本的缓存
+__pycache__/

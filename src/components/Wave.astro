@@ -1,0 +1,8 @@
+---
+// App 图标和“继续听”卡片上的声波，铺在渐变块里当底纹
+const bars = [18, 34, 26, 52, 40, 70, 56, 88, 64, 78, 46, 60, 36, 48, 24, 32];
+---
+
+<div class="wave absolute inset-0 flex items-center justify-between px-8" aria-hidden="true">
+  {bars.map((h) => <i style={`height:${h}%`} />)}
+</div>

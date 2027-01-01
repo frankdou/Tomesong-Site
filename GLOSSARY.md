@@ -1,14 +1,9 @@
-# GLOSSARY
+# 名词
 
-本站(宣传官网)的领域词汇。只收词义,不收实现细节。
-
-## 词表
-
-- **FolioChime** — 被宣传的 iOS 应用:上传 PDF → 解析成排版整齐的书 → 朗读/阅读。2026-11-29 由 SpokenPage 更名(原名与 App Store 在架 "Spokenpages" 撞名);开发仓库仍为 `frankdou/SpokenPage`。
-- **Listing copy(上架文案)** — 为 App Store Connect 准备的名称/副标题/宣传文本/关键词(见开发仓库 `docs/appstore-listing*.md`)。本站文案以它为骨架复用。
-- **Default locale(默认语言)** — 根路径 `/` 呈现的语言,当前为**英文**。其余四种语言使用目录前缀。
-- **Locale route(语言路由)** — 五语言的目录式 URL:`/`(英文)、`/ja/`、`/ko/`、`/zh-hans/`、`/zh-tw/`。每种语言下同一组页面(home / privacy)。
-- **x-default** — hreflang 里指向默认语言(英文)的规范条目,供语言不匹配的搜索用户兜底。
-- **CTA placeholder(下载占位)** — App Store 上架前,下载按钮以"Coming soon"占位;上架后在配置填入真实链接,全站生效。
-- **On-device processing(本地处理)** — App 的核心卖点:PDF 解析、文本转语音、存储全部发生在用户设备上,无服务器无上传。隐私政策的立论基础。
-- **Site base URL(站点基域)** — 生成 canonical/hreflang/sitemap 绝对 URL 的根地址。当前为 Cloudflare Pages 默认域 `https://foliochime-site.pages.dev`;换自定义域名时只改配置。
+- **Tomesong**：官网介绍的 App。把 PDF 变成能听的书，在手机上离线朗读。以前叫 VoxRead、SpokenPage、FolioChime。
+- **默认语言**：根路径 `/` 显示的语言，是英文。别的语言在路径里带前缀。
+- **自带音色**：手机系统提供的朗读声音，装好 App 就能用。安卓上有一部分要联网，App 里会标“需要联网”。
+- **AI 语音**：在 App 里下载一次、之后离线使用的声音。官网首页不写用的是哪个模型。
+- **一次买断**：免费版最多放两本书，付一次钱以后不限本数。不是订阅。官网不写价格，以商店显示的为准。
+- **即将上线**：上架前商店按钮的样子，不能点。
+- **分享图**：把网址发到聊天或社交软件时显示的那张图，每种语言一张，在 `public/og/`。

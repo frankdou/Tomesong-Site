@@ -1,14 +1,152 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@theme {
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-900: #312e81;
+/* 西文标题的字体，只有拉丁字母；中日韩用系统字体，不下载 */
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
 }
 
-html {
-  scroll-behavior: smooth;
+/* 颜色和 App 的 lib/ui/theme.dart 一致 */
+@theme {
+  --color-page: #fafafc;
+  --color-sheet: #ffffff;
+  --color-control: #f1f2f7;
+  --color-line: #dfe2ea;
+  --color-ink: #1e2433;
+  --color-soft: #5f6779;
+  --color-accent: #4f46e5;
+  --color-glow: #9333ea;
+  --color-tint: #ecebfd;
+  --color-reading: #dad8fb;
+  --color-glint: #b9b4ff;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-display: 'Figtree', var(--font-sans);
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 52rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+  /* 各语言用各自的字形，同一个汉字在中日韩写法不同 */
+  :lang(zh-Hans) {
+    --font-sans: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  }
+  :lang(zh-Hant) {
+    --font-sans: system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  }
+  :lang(ja) {
+    --font-sans: system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', sans-serif;
+  }
+  :lang(ko) {
+    --font-sans: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    word-break: keep-all;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: 'Figtree', var(--font-sans);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :lang(zh) :is(h1, h2, h3),
+  :lang(ja) :is(h1, h2, h3),
+  :lang(ko) :is(h1, h2, h3) {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  /* 日文、中文标题在词组之间换行，不把一个词拆成两行（支持的浏览器才生效） */
+  :lang(zh) :is(h1, h2, h3),
+  :lang(ja) :is(h1, h2, h3) {
+    word-break: auto-phrase;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .brand {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-glow));
+    color: #fff;
+  }
+
+  /* 首屏逐句亮起：四句轮流，每句 3.4 秒。--i 是第几句，--from 是从哪句开始（点一句就从那句起） */
+  .reading span {
+    border-radius: 0.3em;
+    padding: 0.12em 0.18em;
+    margin: 0 -0.18em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: reading 13.6s linear infinite;
+    animation-delay: calc((var(--i) - var(--from, 0)) * 3.4s);
+    cursor: pointer;
+  }
+  .reading span.past {
+    animation-delay: calc((var(--i) - var(--from, 0) + 4) * 3.4s);
+  }
+  @keyframes reading {
+    0%,
+    24% {
+      background-color: var(--color-reading);
+    }
+    25%,
+    100% {
+      background-color: transparent;
+    }
+  }
+  /* 八种语言轮流亮起，每种 2 秒 */
+  .tales li {
+    animation: tales 16s linear infinite;
+    animation-delay: calc(var(--i) * 2s);
+  }
+  @keyframes tales {
+    0%,
+    12% {
+      background-color: var(--color-reading);
+    }
+    12.5%,
+    100% {
+      background-color: transparent;
+    }
+  }
+  /* 渐变块上的声波，和 App “继续听”卡片的底纹一样 */
+  .wave i {
+    flex: none;
+    width: 14px;
+    border-radius: 7px;
+    background: rgb(255 255 255 / 0.13);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reading span,
+    .tales li {
+      animation: none;
+    }
+    .reading span:nth-of-type(2),
+    .tales li:first-child {
+      background-color: var(--color-reading);
+    }
+  }
 }

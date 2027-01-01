@@ -1,0 +1,45 @@
+---
+// 网址不存在时显示这一页。没有它，Cloudflare Pages 会拿首页顶上，还返回 200。
+// 不知道对方用什么语言，所以先显示英文，再列出各语言的首页。
+import '../styles/global.css';
+import icon from '../assets/icon.png';
+import { Image } from 'astro:assets';
+import { getCopy, htmlLang, languageName, locales, pathFor } from '../i18n';
+import { SITE } from '../site';
+
+const t = getCopy('en').notFound;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`${t.title} | ${SITE.name}`}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="mx-auto max-w-2xl px-5 py-16 md:py-24">
+      <a href="/" class="inline-flex items-center gap-2.5 font-display text-xl font-bold">
+        <Image src={icon} alt="" width={36} height={36} densities={[1, 2, 3]} loading="eager" class="rounded-[9px]" />
+        {SITE.name}
+      </a>
+      <h1 class="mt-12 text-4xl md:text-5xl">{t.title}</h1>
+      <p class="mt-4 text-lg text-soft">{t.body}</p>
+      <ul class="mt-10 divide-y divide-line border-y border-line">
+        {
+          locales.map((l) => (
+            <li lang={htmlLang[l]}>
+              <a href={pathFor(l, 'home')} class="flex items-center justify-between gap-4 py-3.5 hover:text-accent">
+                <span class="font-semibold">{getCopy(l).notFound.home}</span>
+                <span class="text-soft">{languageName[l]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>

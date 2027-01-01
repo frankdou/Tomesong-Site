@@ -1,0 +1,246 @@
+{
+  "en": {
+    "lang": "en",
+    "font": "Inter",
+    "voices": ["Samantha|en-US|enhanced", "Ava|en-US|premium", "Daniel|en-GB|enhanced"],
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "pages": 96,
+    "at": 0,
+    "sentence": 1,
+    "chapters": ["Down the Rabbit-Hole", "The Pool of Tears", "A Caucus-Race and a Long Tale", "The Rabbit Sends in a Little Bill", "Advice from a Caterpillar", "Pig and Pepper", "A Mad Tea-Party", "The Queen's Croquet-Ground", "The Mock Turtle's Story", "The Lobster Quadrille", "Who Stole the Tarts?", "Alice's Evidence"],
+    "text": ["Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”", "So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.", "There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”", "In another moment down went Alice after it, never once considering how in the world she was to get out again.", "The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well."],
+    "others": [
+      ["Introduction to Machine Learning", "Lecture notes", 42, 61],
+      ["Walden", "Henry David Thoreau", 312, 23],
+      ["Annual Report 2026", "", 48, 100],
+      ["Treasure Island", "Robert Louis Stevenson", 292, 8],
+      ["Camera User Guide", "", 164, 0]
+    ],
+    "search": {
+      "word": "Rabbit",
+      "hits": [
+        [1, "It was the White Rabbit returning, splendidly dressed, with a pair of white kid gloves in one hand and a large fan in the other: he came trotting along in a great hurry."],
+        [3, "It was the White Rabbit, trotting slowly back again, and looking anxiously about as it went, as if it had lost something."],
+        [7, "Alice recognised the White Rabbit: it was talking in a hurried nervous manner, smiling at everything that was said, and went by without noticing her."]
+      ]
+    }
+  },
+  "zh-hans": {
+    "lang": "zh",
+    "font": "NotoSansSC",
+    "voices": ["婷婷|zh-CN|enhanced", "月|zh-CN|premium", "丽莉|zh-CN|default"],
+    "title": "朝花夕拾",
+    "author": "鲁迅",
+    "pages": 188,
+    "at": 6,
+    "sentence": 3,
+    "chapters": ["小引", "狗·猫·鼠", "阿长与《山海经》", "《二十四孝图》", "五猖会", "无常", "从百草园到三味书屋", "父亲的病", "琐记", "藤野先生", "范爱农", "后记"],
+    "text": ["我家的后面有一个很大的园，相传叫作百草园。现在是早已并屋子一起卖给朱文公的子孙了，连那最末次的相见也已经隔了七八年，其中似乎确凿只有一些野草；但那时却是我的乐园。", "不必说碧绿的菜畦，光滑的石井栏，高大的皂荚树，紫红的桑椹；也不必说鸣蝉在树叶里长吟，肥胖的黄蜂伏在菜花上，轻捷的叫天子（云雀）忽然从草间直窜向云霄里去了。单是周围的短短的泥墙根一带，就有无限趣味。油蛉在这里低唱，蟋蟀们在这里弹琴。"],
+    "others": [
+      ["机器学习入门", "讲义", 412, 61],
+      ["呐喊", "鲁迅", 268, 100],
+      ["年度工作报告", "2026", 41, 12],
+      ["红楼梦", "曹雪芹", 1606, 23],
+      ["相机使用手册", "", 164, 0]
+    ],
+    "search": {
+      "word": "花",
+      "hits": [
+        [0, "带露折花，色香自然要好得多，但是我不能够。"],
+        [6, "三味书屋后面也有一个园，虽然小，但在那里也可以爬上花坛去折腊梅花，在地上或桂花树上寻蝉蜕。"],
+        [9, "上野的樱花烂熳的时节，望去确也像绯红的轻云。"]
+      ]
+    }
+  },
+  "zh-tw": {
+    "lang": "zh",
+    "font": "NotoSansTC",
+    "voices": ["美佳|zh-TW|enhanced", "善怡|zh-HK|default", "婷婷|zh-CN|default"],
+    "title": "老殘遊記",
+    "author": "劉鶚",
+    "pages": 326,
+    "at": 1,
+    "sentence": 2,
+    "chapters": ["第一回", "第二回", "第三回", "第四回", "第五回", "第六回", "第七回", "第八回", "第九回", "第十回", "第十一回", "第十二回", "第十三回", "第十四回", "第十五回", "第十六回", "第十七回", "第十八回", "第十九回", "第二十回"],
+    "text": ["到了鐵公祠前，朝南一望，只見對面千佛山上，梵宇僧樓，與那蒼松翠柏，高下相間，紅的火紅，白的雪白，青的靛青，綠的碧綠，更有那一株半株的丹楓夾在裡面，彷彿宋人趙千里的一幅大畫，做了一架數十里長的屏風。", "正在嘆賞不絕，忽聽一聲漁唱。", "低頭看去，誰知那明湖業已澄淨的同鏡子一般。", "那千佛山的倒影映在湖裡，顯得明明白白，那樓臺樹木，格外光彩，覺得比上頭的一個千佛山還要好看，還要清楚。", "這湖的南岸，上去便是街市，卻有一層蘆葦，密密遮住。", "現在正是開花的時候，一片白花映著帶水氣的斜陽，好似一條粉紅絨毯，做了上下兩個山的墊子，實在奇絕。"],
+    "others": [
+      ["機器學習入門", "講義", 412, 61],
+      ["浮生六記", "沈復", 148, 100],
+      ["年度工作報告", "2026", 41, 12],
+      ["紅樓夢", "曹雪芹", 1606, 23],
+      ["相機使用手冊", "", 164, 0]
+    ],
+    "search": {
+      "word": "泉",
+      "hits": [
+        [1, "家家泉水，戶戶垂楊，比那江南風景，覺得更為有趣。"],
+        [2, "這趵突泉乃濟南府七十二泉中的第一個泉，在大池之中，有四五畝地寬闊，兩頭均通谿河。"],
+        [2, "這金線泉相傳水中有條金線。"],
+        [2, "從那老虎口中噴出一股泉來，力量很大，從池子這邊直沖到池子那面，然後轉到兩邊，流入城河去了。"]
+      ]
+    },
+    "middle": true
+  },
+  "ja": {
+    "lang": "ja",
+    "font": "NotoSansJP",
+    "voices": ["Kyoko|ja-JP|enhanced", "O-ren|ja-JP|enhanced", "Hattori|ja-JP|default"],
+    "title": "注文の多い料理店",
+    "author": "宮沢賢治",
+    "pages": 194,
+    "at": 0,
+    "sentence": 0,
+    "chapters": ["序", "どんぐりと山猫", "狼森と笊森、盗森", "注文の多い料理店", "烏の北斗七星", "水仙月の四日", "山男の四月", "かしわばやしの夜", "月夜のでんしんばしら", "鹿踊りのはじまり"],
+    "text": ["わたしたちは、氷砂糖をほしいくらいもたないでも、きれいにすきとおった風をたべ、桃いろのうつくしい朝の日光をのむことができます。", "またわたくしは、はたけや森の中で、ひどいぼろぼろのきものが、いちばんすばらしいびろうどや羅紗や、宝石いりのきものに、かわっているのをたびたび見ました。", "わたくしは、そういうきれいなたべものやきものをすきです。", "これらのわたくしのおはなしは、みんな林や野はらや鉄道線路やらで、虹や月あかりからもらってきたのです。", "ほんとうに、かしわばやしの青い夕方を、ひとりで通りかかったり、十一月の山の風のなかに、ふるえながら立ったりしますと、もうどうしてもこんな気がしてしかたないのです。"],
+    "others": [
+      ["機械学習入門", "講義資料", 412, 61],
+      ["坊っちゃん", "夏目漱石", 228, 100],
+      ["年次報告書", "2026", 41, 12],
+      ["吾輩は猫である", "夏目漱石", 540, 23],
+      ["カメラ取扱説明書", "", 164, 0]
+    ],
+    "search": {
+      "word": "風",
+      "hits": [
+        [1, "すきとおった風がざあっと吹くと、栗の木はばらばらと実をおとしました。"],
+        [3, "風がどうと吹いてきて、草はざわざわ、木の葉はかさかさ、木はごとんごとんと鳴りました。"],
+        [1, "山ねこの陣羽織が風にばたばた鳴りました。"]
+      ]
+    }
+  },
+  "ko": {
+    "lang": "ko",
+    "font": "NotoSansKR",
+    "voices": ["유나|ko-KR|enhanced", "지안|ko-KR|premium", "수라|ko-KR|default"],
+    "title": "운수 좋은 날",
+    "author": "현진건",
+    "pages": 232,
+    "at": 3,
+    "sentence": 1,
+    "chapters": ["빈처", "술 권하는 사회", "할머니의 죽음", "운수 좋은 날", "불", "B사감과 러브레터", "사립정신병원장", "고향"],
+    "text": ["새침하게 흐린 품이 눈이 올 듯하더니 눈은 아니 오고 얼다가 만 비가 추적추적 내리는 날이었다.", "이날이야말로 동소문 안에서 인력거꾼 노릇을 하는 김첨지에게는 오래간만에도 닥친 운수 좋은 날이었다.", "문안에(거기도 문밖은 아니지만) 들어간답시는 앞집 마마님을 전찻길까지 모셔다 드린 것을 비롯으로 행여나 손님이 있을까 하고 정류장에서 어정어정하며 내리는 사람 하나하나에게 거의 비는 듯한 눈결을 보내고 있다가 마침내 교원인 듯한 양복쟁이를 동광학교까지 태워다 주기로 되었다.", "첫 번에 삼십 전, 둘째 번에 오십 전, 아침 댓바람에 그리 흉치 않은 일이었다."],
+    "others": [
+      ["머신러닝 입문", "강의 노트", 412, 61],
+      ["춘향전", "작자 미상", 214, 23],
+      ["연간 보고서", "2026", 41, 12],
+      ["홍길동전", "허균", 128, 100],
+      ["카메라 사용 설명서", "", 164, 0]
+    ],
+    "search": {
+      "word": "김첨지",
+      "hits": [
+        [3, "그야말로 재수가 옴 붙어서 근 열흘 동안 돈 구경도 못한 김첨지는 십 전짜리 백동화 서 푼, 또는 다섯 푼이 찰깍 하고 손바닥에 떨어질 제 거의 눈물을 흘릴 만큼 기뻤었다."],
+        [3, "“남대문 정거장까지 말씀입니까.” 하고 김첨지는 잠깐 주저하였다."]
+      ]
+    }
+  },
+  "es": {
+    "lang": "es",
+    "font": "Inter",
+    "voices": ["Mónica|es-ES|enhanced", "Paulina|es-MX|premium", "Jorge|es-ES|default"],
+    "title": "Don Quijote de la Mancha",
+    "author": "Miguel de Cervantes",
+    "pages": 862,
+    "at": 0,
+    "sentence": 0,
+    "chapters": ["Que trata de la condición y ejercicio del famoso hidalgo", "De la primera salida que hizo don Quijote", "De la graciosa manera que tuvo en armarse caballero", "De lo que le sucedió cuando salió de la venta", "De la desgracia de nuestro caballero", "Del donoso y grande escrutinio", "De la segunda salida de don Quijote", "Del buen suceso que tuvo el valeroso don Quijote", "De la estupenda batalla con el vizcaíno", "De los graciosos razonamientos con Sancho"],
+    "text": ["En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.", "Tenía en su casa una ama que pasaba de los cuarenta, y una sobrina que no llegaba a los veinte, y un mozo de campo y plaza, que así ensillaba el rocín como tomaba la podadera.", "Frisaba la edad de nuestro hidalgo con los cincuenta años, era de complexión recia, seco de carnes, enjuto de rostro; gran madrugador y amigo de la caza.", "Es, pues, de saber, que este sobredicho hidalgo, los ratos que estaba ocioso (que eran los más del año) se daba a leer libros de caballerías con tanta afición y gusto, que olvidó casi de todo punto el ejercicio de la caza, y aun la administración de su hacienda."],
+    "others": [
+      ["Introducción al aprendizaje automático", "Apuntes", 412, 61],
+      ["Fortunata y Jacinta", "B. Pérez Galdós", 940, 23],
+      ["Informe anual", "2026", 41, 12],
+      ["Lazarillo de Tormes", "Anónimo", 112, 100],
+      ["Manual de la cámara", "", 164, 0]
+    ],
+    "search": {
+      "word": "Rocinante",
+      "hits": [
+        [0, "Al fin le vino a llamar Rocinante, nombre a su parecer alto, sonoro y significativo de lo que había sido cuando fue rocín."],
+        [1, "Subió sobre Rocinante, puesta su mal compuesta celada, embrazó su adarga, tomó su lanza, y por la puerta falsa de un corral salió al campo."],
+        [7, "Dio de espuelas a su caballo Rocinante, sin atender a las voces que su escudero Sancho le daba."],
+        [7, "Arremetió a todo el galope de Rocinante y embistió con el primero molino que estaba delante."]
+      ]
+    }
+  },
+  "pt": {
+    "lang": "pt",
+    "font": "Inter",
+    "voices": ["Luciana|pt-BR|enhanced", "Fernanda|pt-BR|premium", "Felipe|pt-BR|default"],
+    "title": "Dom Casmurro",
+    "author": "Machado de Assis",
+    "pages": 256,
+    "at": 0,
+    "sentence": 1,
+    "chapters": ["Do título", "Do livro", "A denúncia", "Um dever amaríssimo!", "O agregado", "Tio Cosme", "D. Glória", "É tempo", "A ópera", "Aceito a teoria", "A promessa", "Na varanda", "Capitu", "A inscrição", "Outra voz repentina", "O administrador interino", "Os vermes", "Um plano", "Sem falta", "Mil padre-nossos e mil ave-marias", "Prima Justina", "Sensações alheias", "Prazo dado", "De mãe e de servo", "No Passeio Público", "As leis são belas", "Ao portão", "Na rua", "O Imperador", "O Santíssimo", "As curiosidades de Capitu", "Olhos de ressaca"],
+    "text": ["Uma noite destas, vindo da cidade para o Engenho Novo, encontrei num trem da Central um rapaz aqui do bairro, que eu conheço de vista e de chapéu.", "Cumprimentou-me, sentou-se ao pé de mim, falou da lua e dos ministros, e acabou recitando-me versos.", "A viagem era curta, e os versos pode ser que não fossem inteiramente maus. Sucedeu, porém, que, como eu estava cansado, fechei os olhos três ou quatro vezes; tanto bastou para que ele interrompesse a leitura e metesse os versos no bolso.", "— Continue, disse eu acordando.", "— Já acabei, murmurou ele.", "— São muito bonitos."],
+    "others": [
+      ["Introdução ao aprendizado de máquina", "Notas de aula", 412, 61],
+      ["Iracema", "José de Alencar", 142, 23],
+      ["Relatório anual", "2026", 41, 12],
+      ["O cortiço", "Aluísio Azevedo", 288, 100],
+      ["Manual da câmera", "", 164, 0]
+    ],
+    "search": {
+      "word": "olhos",
+      "hits": [
+        [24, "Você já reparou nos olhos dela? São assim de cigana oblíqua e dissimulada."],
+        [31, "Retórica dos namorados, dá-me uma comparação exata e poética para dizer o que foram aqueles olhos de Capitu."],
+        [31, "Olhos de ressaca? Vá, de ressaca. É o que me dá ideia daquela feição nova."]
+      ]
+    }
+  },
+  "de": {
+    "lang": "de",
+    "font": "Inter",
+    "voices": ["Anna|de-DE|enhanced", "Petra|de-DE|premium", "Markus|de-DE|default"],
+    "title": "Kinder- und Hausmärchen",
+    "author": "Brüder Grimm",
+    "pages": 704,
+    "at": 0,
+    "sentence": 1,
+    "chapters": ["Der Froschkönig", "Katze und Maus in Gesellschaft", "Marienkind", "Der Wolf und die sieben jungen Geißlein", "Der treue Johannes", "Der gute Handel", "Der wunderliche Spielmann", "Die zwölf Brüder", "Das Lumpengesindel", "Brüderchen und Schwesterchen", "Rapunzel", "Die drei Spinnerinnen", "Hänsel und Gretel"],
+    "text": ["In den alten Zeiten, wo das Wünschen noch geholfen hat, lebte ein König, dessen Töchter waren alle schön, aber die jüngste war so schön, daß die Sonne selber, die doch so vieles gesehen hat, sich verwunderte, so oft sie ihr ins Gesicht schien.", "Nahe bei dem Schlosse des Königs lag ein großer dunkler Wald, und in dem Walde unter einer alten Linde war ein Brunnen.", "Wenn nun der Tag recht heiß war, so ging das Königskind hinaus in den Wald und setzte sich an den Rand des kühlen Brunnens; und wenn sie Langeweile hatte, so nahm sie eine goldene Kugel, warf sie in die Höhe und fing sie wieder; und das war ihr liebstes Spielwerk.", "Nun trug es sich einmal zu, daß die goldene Kugel der Königstochter nicht in ihr Händchen fiel, das sie in die Höhe gehalten hatte, sondern vorbei auf die Erde schlug und geradezu ins Wasser hineinrollte."],
+    "others": [
+      ["Einführung in maschinelles Lernen", "Vorlesungsskript", 412, 61],
+      ["Effi Briest", "Theodor Fontane", 336, 23],
+      ["Jahresbericht", "2026", 41, 12],
+      ["Immensee", "Theodor Storm", 64, 100],
+      ["Kamera-Handbuch", "", 164, 0]
+    ],
+    "search": {
+      "word": "Wald",
+      "hits": [
+        [3, "Eines Tages wollte sie in den Wald gehen und Futter holen, da rief sie alle sieben herbei."],
+        [12, "Vor einem großen Walde wohnte ein armer Holzhacker mit seiner Frau und seinen zwei Kindern."]
+      ]
+    }
+  },
+  "fr": {
+    "lang": "fr",
+    "font": "Inter",
+    "voices": ["Audrey|fr-FR|enhanced", "Aurélie|fr-FR|premium", "Thomas|fr-FR|default"],
+    "title": "Lettres de mon moulin",
+    "author": "Alphonse Daudet",
+    "pages": 284,
+    "at": 5,
+    "sentence": 1,
+    "chapters": ["Avant-propos", "Installation", "La Diligence de Beaucaire", "Le Secret de maître Cornille", "La Chèvre de M. Seguin", "Les Étoiles", "L’Arlésienne", "La Mule du Pape", "Le Phare des Sanguinaires", "L’Agonie de la Sémillante", "Les Douaniers", "Le Curé de Cucugnan", "Les Vieux"],
+    "text": ["Du temps que je gardais les bêtes sur le Luberon, je restais des semaines entières sans voir âme qui vive, seul dans le pâturage avec mon chien Labri et mes ouailles.", "De temps en temps, l’ermite du Mont-de-l’Ure passait par là pour chercher des simples ou bien j’apercevais la face noire de quelque charbonnier du Piémont ;", "mais c’étaient des gens naïfs, silencieux à force de solitude, ayant perdu le goût de parler et ne sachant rien de ce qui se disait en bas dans les villages et les villes."],
+    "others": [
+      ["Introduction à l’apprentissage automatique", "Notes de cours", 412, 61],
+      ["Madame Bovary", "Gustave Flaubert", 424, 23],
+      ["Rapport annuel", "2026", 41, 12],
+      ["Candide", "Voltaire", 132, 100],
+      ["Manuel de l’appareil photo", "", 164, 0]
+    ],
+    "search": {
+      "word": "moulin",
+      "hits": [
+        [0, "Un moulin à vent et à farine, sis dans la vallée du Rhône, au plein cœur de Provence, sur une côte boisée de pins et de chênes verts."],
+        [1, "Depuis si longtemps qu’ils voyaient la porte du moulin fermée, les murs et la plate-forme envahis par les herbes, ils avaient fini par croire que la race des meuniers était éteinte."],
+        [3, "Tout autour du village, les collines étaient couvertes de moulins à vent."]
+      ]
+    }
+  }
+}

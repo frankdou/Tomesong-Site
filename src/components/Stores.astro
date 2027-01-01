@@ -1,0 +1,35 @@
+---
+// 两个商店的按钮。还没上架时只是文字，不能点；上架后在 src/site.ts 填网址。
+import { getCopy, type Locale } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  locale: Locale;
+  /** 放在渐变底上时用白底。 */
+  onBrand?: boolean;
+}
+const { locale, onBrand = false } = Astro.props;
+const t = getCopy(locale).store;
+const stores = [
+  { name: t.appStore, url: SITE.appStore },
+  { name: t.googlePlay, url: SITE.googlePlay },
+];
+const box = 'flex min-h-14 flex-col justify-center rounded-2xl px-6 py-2 text-left leading-tight';
+---
+
+<div class="flex flex-wrap gap-3">
+  {
+    stores.map(({ name, url }) =>
+      url ? (
+        <a href={url} class:list={[box, onBrand ? 'bg-white text-ink' : 'bg-ink text-white']}>
+          <span class="text-lg font-semibold">{name}</span>
+        </a>
+      ) : (
+        <p class:list={[box, onBrand ? 'bg-white/15 text-white' : 'border border-line bg-sheet']}>
+          <span class:list={['text-xs', onBrand ? 'text-white/90' : 'text-soft']}>{t.soon}</span>
+          <span class="text-lg font-semibold">{name}</span>
+        </p>
+      ),
+    )
+  }
+</div>
