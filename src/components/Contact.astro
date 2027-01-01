@@ -1,0 +1,31 @@
+---
+// 写信给我们的两个按钮。网页里不写出邮箱地址，按下去才还原。
+import { getCopy, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const t = getCopy(Astro.props.locale).contact;
+---
+
+<div id="contact-buttons" class="mt-6 flex flex-wrap gap-3" hidden>
+  <button type="button" data-write class="min-h-12 rounded-full bg-accent px-6 font-semibold text-white hover:bg-ink">{t.write}</button>
+  <button type="button" data-copy data-done={t.copied} class="min-h-12 rounded-full border border-line bg-sheet px-6 font-semibold hover:bg-control" aria-live="polite">{t.copy}</button>
+</div>
+<p class="mt-4 text-soft" id="contact-note" hidden>{t.note}</p>
+<noscript><p class="mt-4">{t.noScript}</p></noscript>
+
+<script>
+  import { SITE } from '../site';
+
+  const address = () => [...atob(SITE.mail)].reverse().join('');
+  const write = () => location.assign(`mailto:${address()}?subject=${SITE.name}`);
+  const box = document.getElementById('contact-buttons')!;
+  const copy = box.querySelector<HTMLButtonElement>('[data-copy]')!;
+  box.querySelector('[data-write]')!.addEventListener('click', write);
+  copy.addEventListener('click', () =>
+    navigator.clipboard.writeText(address()).then(() => (copy.textContent = copy.dataset.done!), write),
+  );
+  // 有脚本才能还原地址，所以按钮由脚本亮出来
+  box.hidden = document.getElementById('contact-note')!.hidden = false;
+</script>

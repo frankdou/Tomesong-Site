@@ -3,15 +3,18 @@
 import type { Doc, Locale } from '../i18n';
 import { getCopy, htmlLang } from '../i18n';
 import { SITE } from '../site';
+import Contact from './Contact.astro';
 import Rich from './Rich.astro';
 
 interface Props {
   doc: Doc;
   locale: Locale;
+  /** 最后一节是“联系我们”，带写信的按钮。 */
+  contact?: boolean;
   /** 政策和条款写上最近更新的日期。 */
   dated?: boolean;
 }
-const { doc, locale, dated = false } = Astro.props;
+const { doc, locale, contact = false, dated = false } = Astro.props;
 const t = getCopy(locale);
 const date = new Date(`${SITE.legalUpdated}T00:00:00Z`).toLocaleDateString(htmlLang[locale], { dateStyle: 'long', timeZone: 'UTC' });
 ---
@@ -19,21 +22,25 @@ const date = new Date(`${SITE.legalUpdated}T00:00:00Z`).toLocaleDateString(htmlL
 <article class="mx-auto max-w-3xl px-5 pt-10 md:px-8 md:pt-16">
   <h1 class="text-4xl md:text-5xl">{doc.title}</h1>
   {dated && <p class="mt-4 text-soft">{t.legal.updated}{/^(zh|ja)/.test(locale) ? '：' : ': '}<time datetime={SITE.legalUpdated}>{date}</time></p>}
-  <p class="mt-6 text-lg"><Rich text={doc.intro} /></p>
+  <p class="mt-6 text-lg"><Rich text={doc.intro} locale={locale} /></p>
   {
-    doc.sections.map((s) => (
-      <section class="mt-12">
-        <h2 class="text-2xl">{s.title}</h2>
-        {s.body.map((b) =>
-          typeof b === 'string' ? (
-            <p class="mt-4"><Rich text={b} /></p>
-          ) : (
-            <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-accent">
-              {b.map((x) => <li><Rich text={x} /></li>)}
-            </ul>
-          ),
-        )}
-      </section>
-    ))
+    doc.sections.map((s, i) => {
+      const last = contact && i === doc.sections.length - 1;
+      return (
+        <section class="mt-12 scroll-mt-8" id={last ? 'contact' : undefined}>
+          <h2 class="text-2xl">{s.title}</h2>
+          {s.body.map((b) =>
+            typeof b === 'string' ? (
+              <p class="mt-4"><Rich text={b} locale={locale} /></p>
+            ) : (
+              <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-accent">
+                {b.map((x) => <li><Rich text={x} locale={locale} /></li>)}
+              </ul>
+            ),
+          )}
+          {last && <Contact locale={locale} />}
+        </section>
+      );
+    })
   }
 </article>

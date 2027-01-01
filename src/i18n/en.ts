@@ -110,12 +110,20 @@ export const en: Copy = {
   },
   end: { title: 'Listen to your next PDF' },
   readerAlt: `${app} reading Alice’s Adventures in Wonderland with the current sentence highlighted`,
+  contact: {
+    link: 'Contact',
+    write: 'Write an email',
+    copy: 'Copy the address',
+    copied: 'Copied. Paste it into the “To” field',
+    note: '“Write an email” opens the mail app on your device. If nothing happens, copy the address and write from the mail service you normally use.',
+    noScript: 'Turn on JavaScript to see the button for writing to us.',
+  },
   legal: { updated: 'Last updated' },
   notFound: { title: 'This page isn’t here', body: 'The link may be old or mistyped.', home: 'Go to the home page' },
 
   support: {
     title: 'Help and contact',
-    intro: `Short answers to the things people ask about ${app}. If yours isn’t here, write to {email}.`,
+    intro: `Short answers to the things people ask about ${app}. If yours isn’t here, [contact us](contact).`,
     sections: [
       {
         title: 'Importing a PDF',
@@ -169,7 +177,7 @@ export const en: Copy = {
       },
       {
         title: 'Contact',
-        body: ['Write to {email}. Please include your phone model, its system version and what happened. There’s no need to send the book itself.'],
+        body: ['Please include your phone model, its system version and what happened. There’s no need to send the book itself.'],
       },
     ],
   },
@@ -239,7 +247,7 @@ export const en: Copy = {
       { title: 'Children', body: ['The app isn’t aimed at children under 13, and we don’t knowingly collect personal information from them.'] },
       {
         title: 'Changes and contact',
-        body: [`If this policy changes, we’ll update this page and the date at the top. ${app} is made by an independent developer. For any question about privacy, write to {email}.`],
+        body: [`If this policy changes, we’ll update this page and the date at the top. ${app} is made by an independent developer. For any question about privacy, [contact us](contact).`],
       },
     ],
   },
@@ -289,7 +297,7 @@ export const en: Copy = {
       },
       {
         title: 'Changes and contact',
-        body: ['If these terms change, we’ll update this page and the date at the top. Questions are welcome at {email}.'],
+        body: ['If these terms change, we’ll update this page and the date at the top. If you have a question, [contact us](contact).'],
       },
     ],
   },

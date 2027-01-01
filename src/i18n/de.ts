@@ -105,12 +105,20 @@ export const de: Copy = {
   },
   end: { title: 'Hör dir dein nächstes PDF an' },
   readerAlt: `${app} liest den Froschkönig vor, der aktuelle Satz ist hervorgehoben`,
+  contact: {
+    link: 'Kontakt',
+    write: 'E-Mail schreiben',
+    copy: 'Adresse kopieren',
+    copied: 'Kopiert. Füg sie jetzt als Empfänger ein',
+    note: '„E-Mail schreiben“ öffnet die Mail-App auf deinem Gerät. Passiert nichts, kopier die Adresse und schreib uns über deinen gewohnten Maildienst.',
+    noScript: 'Aktiviere JavaScript, um die Schaltfläche zum Schreiben zu sehen.',
+  },
   legal: { updated: 'Zuletzt geändert' },
   notFound: { title: 'Diese Seite gibt es nicht', body: 'Der Link ist vielleicht veraltet oder falsch geschrieben.', home: 'Zur Startseite' },
 
   support: {
     title: 'Hilfe und Kontakt',
-    intro: `Kurze Antworten auf häufige Fragen zu ${app}. Ist deine nicht dabei, schreib an {email}.`,
+    intro: `Kurze Antworten auf häufige Fragen zu ${app}. Ist deine nicht dabei, [schreib uns](contact).`,
     sections: [
       {
         title: 'Ein PDF importieren',
@@ -164,7 +172,7 @@ export const de: Copy = {
       },
       {
         title: 'Kontakt',
-        body: ['Schreib an {email}. Nenn bitte dein Handymodell, die Systemversion und was passiert ist. Das Buch selbst musst du nicht schicken.'],
+        body: ['Nenn bitte dein Handymodell, die Systemversion und was passiert ist. Das Buch selbst musst du nicht schicken.'],
       },
     ],
   },
@@ -234,7 +242,7 @@ export const de: Copy = {
       { title: 'Kinder', body: ['Die App richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von ihnen.'] },
       {
         title: 'Änderungen und Kontakt',
-        body: [`Ändert sich diese Erklärung, aktualisieren wir diese Seite und das Datum oben. ${app} wird von einer einzelnen Person unabhängig entwickelt. Bei Fragen zum Datenschutz schreib an {email}.`],
+        body: [`Ändert sich diese Erklärung, aktualisieren wir diese Seite und das Datum oben. ${app} wird von einer einzelnen Person unabhängig entwickelt. Bei Fragen zum Datenschutz [schreib uns](contact).`],
       },
     ],
   },
@@ -284,7 +292,7 @@ export const de: Copy = {
       },
       {
         title: 'Änderungen und Kontakt',
-        body: ['Ändern sich diese Bedingungen, aktualisieren wir diese Seite und das Datum oben. Fragen beantworten wir gern unter {email}.'],
+        body: ['Ändern sich diese Bedingungen, aktualisieren wir diese Seite und das Datum oben. Bei Fragen [schreib uns](contact).'],
       },
     ],
   },

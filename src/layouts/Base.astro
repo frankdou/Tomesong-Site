@@ -4,6 +4,7 @@ import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-norma
 import icon from '../assets/icon.png';
 import { Image } from 'astro:assets';
 import { defaultLocale, getCopy, hreflang, htmlLang, languageName, locales, ogLocale, pathFor, type Locale, type Page } from '../i18n';
+import { contactPath } from '../lib/rich';
 import { SITE } from '../site';
 
 interface Props {
@@ -119,7 +120,7 @@ const footer = ['support', 'privacy', 'terms'] as const;
         <div>
           <ul class="flex flex-wrap gap-x-6 gap-y-2">
             {footer.map((p) => <li><a href={pathFor(locale, p)} class="hover:text-ink">{t.nav[p]}</a></li>)}
-            <li><a href={`mailto:${SITE.email}`} class="hover:text-ink">{SITE.email}</a></li>
+            <li><a href={contactPath(locale)} class="hover:text-ink">{t.contact.link}</a></li>
           </ul>
           <p class="mt-6">© {SITE.legalUpdated.slice(0, 4)} {SITE.name}</p>
         </div>

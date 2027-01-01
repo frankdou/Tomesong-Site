@@ -105,12 +105,20 @@ export const fr: Copy = {
   },
   end: { title: 'Écoutez votre prochain PDF' },
   readerAlt: `${app} lit « Les Étoiles » d’Alphonse Daudet, la phrase en cours est surlignée`,
+  contact: {
+    link: 'Contact',
+    write: 'Écrire un e-mail',
+    copy: 'Copier l’adresse',
+    copied: 'Copiée. Collez-la dans le champ du destinataire',
+    note: '« Écrire un e-mail » ouvre l’app de messagerie de votre appareil. Si rien ne se passe, copiez l’adresse et écrivez-nous depuis votre messagerie habituelle.',
+    noScript: 'Activez JavaScript pour voir le bouton de contact.',
+  },
   legal: { updated: 'Dernière mise à jour' },
   notFound: { title: 'Cette page n’existe pas', body: 'Le lien est peut-être ancien ou mal saisi.', home: 'Aller à la page d’accueil' },
 
   support: {
     title: 'Aide et contact',
-    intro: `Des réponses courtes aux questions les plus fréquentes sur ${app}. Si vous ne trouvez pas la vôtre, écrivez à {email}.`,
+    intro: `Des réponses courtes aux questions les plus fréquentes sur ${app}. Si vous ne trouvez pas la vôtre, [écrivez-nous](contact).`,
     sections: [
       {
         title: 'Importer un PDF',
@@ -164,7 +172,7 @@ export const fr: Copy = {
       },
       {
         title: 'Contact',
-        body: ['Écrivez à {email}. Indiquez le modèle de votre téléphone, la version du système et ce qui s’est passé. Inutile d’envoyer le livre.'],
+        body: ['Indiquez le modèle de votre téléphone, la version du système et ce qui s’est passé. Inutile d’envoyer le livre.'],
       },
     ],
   },
@@ -234,7 +242,7 @@ export const fr: Copy = {
       { title: 'Enfants', body: ['L’app ne s’adresse pas aux enfants de moins de 13 ans, et nous ne recueillons pas sciemment de données personnelles les concernant.'] },
       {
         title: 'Modifications et contact',
-        body: [`Si cette politique change, nous mettrons à jour cette page et la date en haut. ${app} est développée par une seule personne, de façon indépendante. Pour toute question sur la confidentialité, écrivez à {email}.`],
+        body: [`Si cette politique change, nous mettrons à jour cette page et la date en haut. ${app} est développée par une seule personne, de façon indépendante. Pour toute question sur la confidentialité, [écrivez-nous](contact).`],
       },
     ],
   },
@@ -284,7 +292,7 @@ export const fr: Copy = {
       },
       {
         title: 'Modifications et contact',
-        body: ['Si ces conditions changent, nous mettrons à jour cette page et la date en haut. Pour toute question, écrivez à {email}.'],
+        body: ['Si ces conditions changent, nous mettrons à jour cette page et la date en haut. Pour toute question, [écrivez-nous](contact).'],
       },
     ],
   },

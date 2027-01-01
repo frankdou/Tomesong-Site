@@ -105,12 +105,20 @@ export const pt: Copy = {
   },
   end: { title: 'Ouça o seu próximo PDF' },
   readerAlt: `${app} lendo Dom Casmurro com a frase atual destacada`,
+  contact: {
+    link: 'Contato',
+    write: 'Escrever um e-mail',
+    copy: 'Copiar o endereço',
+    copied: 'Copiado. Cole no campo do destinatário',
+    note: '“Escrever um e-mail” abre o app de e-mail do seu aparelho. Se nada acontecer, copie o endereço e escreva pelo e-mail que você costuma usar.',
+    noScript: 'Ative o JavaScript para ver o botão de contato.',
+  },
   legal: { updated: 'Última atualização' },
   notFound: { title: 'Esta página não existe', body: 'O link pode ser antigo ou ter sido digitado errado.', home: 'Ir para a página inicial' },
 
   support: {
     title: 'Ajuda e contato',
-    intro: `Respostas curtas para o que mais perguntam sobre o ${app}. Se a sua não estiver aqui, escreva para {email}.`,
+    intro: `Respostas curtas para o que mais perguntam sobre o ${app}. Se a sua não estiver aqui, [fale com a gente](contact).`,
     sections: [
       {
         title: 'Importar um PDF',
@@ -164,7 +172,7 @@ export const pt: Copy = {
       },
       {
         title: 'Contato',
-        body: ['Escreva para {email}. Informe o modelo do celular, a versão do sistema e o que aconteceu. Não é preciso enviar o livro.'],
+        body: ['Informe o modelo do celular, a versão do sistema e o que aconteceu. Não é preciso enviar o livro.'],
       },
     ],
   },
@@ -234,7 +242,7 @@ export const pt: Copy = {
       { title: 'Crianças', body: ['O app não é voltado para menores de 13 anos, e não coletamos conscientemente dados pessoais deles.'] },
       {
         title: 'Mudanças e contato',
-        body: [`Se esta política mudar, vamos atualizar esta página e a data no topo. O ${app} é feito por uma pessoa que desenvolve por conta própria. Para qualquer dúvida sobre privacidade, escreva para {email}.`],
+        body: [`Se esta política mudar, vamos atualizar esta página e a data no topo. O ${app} é feito por uma pessoa que desenvolve por conta própria. Para qualquer dúvida sobre privacidade, [fale com a gente](contact).`],
       },
     ],
   },
@@ -284,7 +292,7 @@ export const pt: Copy = {
       },
       {
         title: 'Mudanças e contato',
-        body: ['Se estes termos mudarem, vamos atualizar esta página e a data no topo. Dúvidas? Escreva para {email}.'],
+        body: ['Se estes termos mudarem, vamos atualizar esta página e a data no topo. Dúvidas? [Fale com a gente](contact).'],
       },
     ],
   },

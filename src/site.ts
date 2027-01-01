@@ -6,8 +6,9 @@ export const SITE = {
   // App 的名字，和 App 仓库 pubspec.yaml 的 app_name 一致
   name: 'Tomesong',
 
-  // 页脚、帮助页、隐私政策和使用条款里的联系方式
-  email: 'douyongqing@gmail.com',
+  // 联系邮箱，倒着写再转成 base64：网页和这个公开仓库里都不出现明文，访客点按钮时才还原。
+  // 换邮箱：node -e "console.log(btoa([...'新邮箱'].reverse().join('')))"
+  mail: 'bW9jLmxpYW1nQGduaXFnbm95dW9k',
 
   // 上架后填商店里的网址，按钮会从“即将上线”变成可以点的链接
   appStore: null as string | null, // https://apps.apple.com/app/id0000000000

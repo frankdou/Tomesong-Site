@@ -55,6 +55,8 @@ export interface Copy {
   faq: { title: string; items: { q: string; a: string }[]; more: string };
   end: { title: string };
   readerAlt: string;
+  /** 帮助页最后一节的写信按钮，和页脚里通到那里的链接。 */
+  contact: { link: string; write: string; copy: string; copied: string; note: string; noScript: string };
   legal: { updated: string };
   notFound: { title: string; body: string; home: string };
   support: Doc;

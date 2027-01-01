@@ -105,12 +105,20 @@ export const es: Copy = {
   },
   end: { title: 'Escucha tu próximo PDF' },
   readerAlt: `${app} leyendo Don Quijote de la Mancha con la frase actual resaltada`,
+  contact: {
+    link: 'Contacto',
+    write: 'Escribir un correo',
+    copy: 'Copiar la dirección',
+    copied: 'Copiada. Pégala como destinatario',
+    note: '«Escribir un correo» abre la app de correo de tu dispositivo. Si no pasa nada, copia la dirección y escríbenos desde tu correo habitual.',
+    noScript: 'Activa JavaScript para ver el botón de contacto.',
+  },
   legal: { updated: 'Última actualización' },
   notFound: { title: 'Esta página no existe', body: 'Puede que el enlace sea antiguo o esté mal escrito.', home: 'Ir a la página principal' },
 
   support: {
     title: 'Ayuda y contacto',
-    intro: `Respuestas breves a lo que más se pregunta sobre ${app}. Si no encuentras la tuya, escribe a {email}.`,
+    intro: `Respuestas breves a lo que más se pregunta sobre ${app}. Si no encuentras la tuya, [escríbenos](contact).`,
     sections: [
       {
         title: 'Importar un PDF',
@@ -164,7 +172,7 @@ export const es: Copy = {
       },
       {
         title: 'Contacto',
-        body: ['Escribe a {email}. Indica el modelo de teléfono, la versión del sistema y qué ha pasado. No hace falta que envíes el libro.'],
+        body: ['Indica el modelo de teléfono, la versión del sistema y qué ha pasado. No hace falta que envíes el libro.'],
       },
     ],
   },
@@ -234,7 +242,7 @@ export const es: Copy = {
       { title: 'Menores', body: ['La app no está dirigida a menores de 13 años y no recogemos a sabiendas datos personales suyos.'] },
       {
         title: 'Cambios y contacto',
-        body: [`Si esta política cambia, actualizaremos esta página y la fecha del principio. ${app} es obra de una sola persona que desarrolla por su cuenta. Para cualquier duda sobre privacidad, escribe a {email}.`],
+        body: [`Si esta política cambia, actualizaremos esta página y la fecha del principio. ${app} es obra de una sola persona que desarrolla por su cuenta. Para cualquier duda sobre privacidad, [escríbenos](contact).`],
       },
     ],
   },
@@ -284,7 +292,7 @@ export const es: Copy = {
       },
       {
         title: 'Cambios y contacto',
-        body: ['Si estas condiciones cambian, actualizaremos esta página y la fecha del principio. Puedes escribirnos a {email}.'],
+        body: ['Si estas condiciones cambian, actualizaremos esta página y la fecha del principio. Si tienes dudas, [escríbenos](contact).'],
       },
     ],
   },
