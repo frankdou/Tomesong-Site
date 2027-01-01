@@ -10,6 +10,9 @@ export const SITE = {
   // 换邮箱：node -e "console.log(btoa([...'新邮箱'].reverse().join('')))"
   mail: 'bW9jLmxpYW1nQGduaXFnbm95dW9k',
 
+  // Google Search Console 的验证码，写在英文首页里。验证通过后也要留着，删掉就会失效
+  googleVerification: 'VO4dcViVQcb831NTSP6yVEozMPFQ2tXwNyXBDkCxymA',
+
   // 上架后填商店里的网址，按钮会从“即将上线”变成可以点的链接
   appStore: null as string | null, // https://apps.apple.com/app/id0000000000
   googlePlay: null as string | null, // https://play.google.com/store/apps/details?id=com.tomesong.app

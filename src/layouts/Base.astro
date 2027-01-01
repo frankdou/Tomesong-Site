@@ -61,6 +61,7 @@ const footer = ['support', 'privacy', 'terms', 'licenses'] as const;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
+    {page === 'home' && locale === defaultLocale && <meta name="google-site-verification" content={SITE.googleVerification} />}
     <link rel="canonical" href={canonical} />
     {locales.map((l) => <link rel="alternate" hreflang={hreflang[l]} href={url(l)} />)}
     <link rel="alternate" hreflang="x-default" href={url(defaultLocale)} />
