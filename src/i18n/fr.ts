@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const fr: Copy = {
     support: { title: `Aide et contact | ${app}`, description: `Importer un PDF, changer de voix, restaurer un achat et régler les problèmes courants dans ${app}, et comment nous écrire.` },
     privacy: { title: `Politique de confidentialité | ${app}`, description: `Ce que ${app} garde sur votre téléphone, quand l’app se connecte à Internet et ce que chaque société reçoit alors.` },
     terms: { title: `Conditions d’utilisation | ${app}`, description: `Les conditions d’utilisation de ${app} : vos PDF, l’achat unique, les remboursements et les voix.` },
+    licenses: { title: `Licences et marques | ${app}`, description: `Polices, voix, données et logiciels utilisés par ${app} et par ce site, avec leurs auteurs, leurs licences et les marques.` },
   },
-  nav: { support: 'Aide', privacy: 'Confidentialité', terms: 'Conditions', language: 'Langue', skip: 'Aller au contenu' },
+  nav: { support: 'Aide', privacy: 'Confidentialité', terms: 'Conditions', licenses: 'Licences', language: 'Langue', skip: 'Aller au contenu' },
   store: { soon: 'Bientôt disponible', appStore: 'App Store', googlePlay: 'Google Play', note: 'Téléchargement gratuit, avec de la place pour deux livres.' },
   hero: {
     title: 'Écoutez vos PDF hors connexion',
@@ -293,6 +295,52 @@ export const fr: Copy = {
       {
         title: 'Modifications et contact',
         body: ['Si ces conditions changent, nous mettrons à jour cette page et la date en haut. Pour toute question, [écrivez-nous](contact).'],
+      },
+    ],
+  },
+  licenses: {
+    title: 'Licences et marques',
+    intro: `${app} et ce site s’appuient sur le travail d’autres personnes. Cette page dit de qui il s’agit et sous quelle licence nous l’utilisons. Les noms, les mentions de copyright et les licences sont donnés dans leur version d’origine.`,
+    sections: [
+      {
+        title: 'Ce site',
+        body: [
+          'La police et une partie des styles viennent de projets open source.',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'Les voix IA de l’app',
+        body: [
+          'Les voix IA sont générées par ordinateur. Elles utilisent des modèles et des dictionnaires d’autres développeurs, sans modification. Le texte complet des licences se trouve dans l’app, dans Réglages → Licences open source.',
+          voiceCredits,
+          'Chaque voix NeuTTS prend pour modèle un enregistrement de quelques secondes tiré d’une collection publique, VCTK ou FLEURS. Le bruit de certains a d’abord été réduit. Les transcriptions de FLEURS viennent de FLoRes. La partie qui choisit la lecture des caractères chinois a aussi été entraînée avec des textes de Wikipédia en chinois.',
+          dataCredits,
+        ],
+      },
+      {
+        title: 'L’ouverture des PDF',
+        body: [
+          'L’app ouvre les PDF avec PDFium.',
+          pdfCredits,
+        ],
+      },
+      {
+        title: 'Les livres des captures d’écran',
+        body: [
+          'Le livre lu sur les captures d’écran est Lettres de mon moulin, de Alphonse Daudet. Il n’est plus protégé par le droit d’auteur, pas plus que les autres œuvres littéraires de l’étagère. Nous avons dessiné les couvertures nous-mêmes. Les titres comme le rapport annuel ou le manuel de l’appareil photo sont inventés.',
+        ],
+      },
+      {
+        title: 'Marques',
+        body: [
+          [
+            'Apple, App Store, iCloud, iPad et iPhone sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays.',
+            'Android, Google et Google Play sont des marques de Google LLC.',
+            'IOS est une marque ou une marque déposée de Cisco aux États-Unis et dans d’autres pays.',
+          ],
+          `Les autres noms appartiennent à leurs propriétaires. ${app} est une app indépendante : aucune de ces entreprises ni aucun de ces projets ne la crée, ne la parraine ni ne la recommande.`,
+        ],
       },
     ],
   },

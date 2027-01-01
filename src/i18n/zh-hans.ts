@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const zhHans: Copy = {
     support: { title: `帮助与联系 | ${app}`, description: `${app} 怎么导入 PDF、换声音、恢复购买，遇到常见问题怎么办，以及怎么联系我们。` },
     privacy: { title: `隐私政策 | ${app}`, description: `${app} 在你的手机上存了什么，什么时候会联网，联网时谁会收到什么。` },
     terms: { title: `使用条款 | ${app}`, description: `使用 ${app} 的条款：你的 PDF、一次买断、退款和声音。` },
+    licenses: { title: `许可与商标 | ${app}`, description: `${app} 和这个网站用到的字体、声音、数据和软件：作者是谁，按什么许可使用，以及商标声明。` },
   },
-  nav: { support: '帮助', privacy: '隐私', terms: '条款', language: '语言', skip: '跳到正文' },
+  nav: { support: '帮助', privacy: '隐私', terms: '条款', licenses: '许可与商标', language: '语言', skip: '跳到正文' },
   store: { soon: '即将上线', appStore: 'App Store', googlePlay: 'Google Play', note: '免费下载，可放两本书。' },
   hero: {
     title: '离线听 PDF，不费流量',
@@ -293,6 +295,52 @@ export const zhHans: Copy = {
       {
         title: '变更和联系',
         body: ['条款有变动时，我们会更新这一页和顶上的日期。有问题请[联系我们](contact)。'],
+      },
+    ],
+  },
+  licenses: {
+    title: '许可与商标',
+    intro: `${app} 和这个网站用到了别人的成果。这一页写明是谁的，按什么许可使用。名称、版权声明和许可都保留原文。`,
+    sections: [
+      {
+        title: '这个网站',
+        body: [
+          '字体和一部分样式来自开源项目。',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'App 里的 AI 语音',
+        body: [
+          'AI 语音由电脑合成，用到了其他开发者的模型和词典，我们没有改动。许可全文在 App 的“设置 → 开源许可”里。',
+          voiceCredits,
+          '每个 NeuTTS 声音都参照一段几秒钟的录音，录音来自公开的语音资料 VCTK 或 FLEURS，有些先做过降噪处理。FLEURS 的文字稿来自 FLoRes。判断多音字读音的部分，训练时用到了中文维基百科的文字。',
+          dataCredits,
+        ],
+      },
+      {
+        title: '打开 PDF',
+        body: [
+          'App 用 PDFium 打开 PDF。',
+          pdfCredits,
+        ],
+      },
+      {
+        title: '截图里的书',
+        body: [
+          '截图里正在念的是《朝花夕拾》，作者鲁迅。这本书年代久远，已经没有版权；书架上的其他文学作品也一样。封面是我们自己画的。年度报告、相机手册之类的书名是虚构的。',
+        ],
+      },
+      {
+        title: '商标',
+        body: [
+          [
+            'Apple、App Store、iCloud、iPad 和 iPhone 是 Apple Inc. 在美国和其他国家/地区注册的商标。',
+            'Android、Google 和 Google Play 是 Google LLC 的商标。',
+            'IOS 是 Cisco 在美国和其他国家/地区的商标或注册商标。',
+          ],
+          `其他名称归各自的所有者。${app} 是一款独立制作的 App，并非由上述公司或项目制作、赞助或认可。`,
+        ],
       },
     ],
   },

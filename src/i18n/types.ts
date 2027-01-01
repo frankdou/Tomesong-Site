@@ -4,7 +4,7 @@ export interface PageMeta {
   description: string;
 }
 
-/** 帮助、隐私政策、使用条款：一串小节，每节若干段或一个列表。 */
+/** 帮助、隐私政策、使用条款、许可与商标：一串小节，每节若干段或一个列表。 */
 export interface Doc {
   title: string;
   intro: string;
@@ -19,8 +19,8 @@ export interface Doc {
 export type SpokenLanguage = 'zh' | 'en' | 'ja' | 'ko' | 'es' | 'pt' | 'de' | 'fr';
 
 export interface Copy {
-  meta: { home: PageMeta; support: PageMeta; privacy: PageMeta; terms: PageMeta };
-  nav: { support: string; privacy: string; terms: string; language: string; skip: string };
+  meta: { home: PageMeta; support: PageMeta; privacy: PageMeta; terms: PageMeta; licenses: PageMeta };
+  nav: { support: string; privacy: string; terms: string; licenses: string; language: string; skip: string };
   store: { soon: string; appStore: string; googlePlay: string; note: string };
   hero: {
     title: string;
@@ -62,4 +62,5 @@ export interface Copy {
   support: Doc;
   privacyPolicy: Doc;
   terms: Doc;
+  licenses: Doc;
 }

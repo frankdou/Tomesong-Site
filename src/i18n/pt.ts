@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const pt: Copy = {
     support: { title: `Ajuda e contato | ${app}`, description: `Como importar PDFs, trocar a voz, restaurar uma compra e resolver problemas comuns no ${app}, e como falar com a gente.` },
     privacy: { title: `Política de privacidade | ${app}`, description: `O que o ${app} guarda no seu celular, quando ele se conecta à internet e o que cada empresa recebe nessa hora.` },
     terms: { title: `Termos de uso | ${app}`, description: `Termos de uso do ${app}: seus PDFs, a compra única, reembolsos e vozes.` },
+    licenses: { title: `Licenças e marcas | ${app}`, description: `As fontes, vozes, dados e programas usados no ${app} e neste site, com autores, licenças e marcas.` },
   },
-  nav: { support: 'Ajuda', privacy: 'Privacidade', terms: 'Termos', language: 'Idioma', skip: 'Ir para o conteúdo' },
+  nav: { support: 'Ajuda', privacy: 'Privacidade', terms: 'Termos', licenses: 'Licenças', language: 'Idioma', skip: 'Ir para o conteúdo' },
   store: { soon: 'Em breve', appStore: 'App Store', googlePlay: 'Google Play', note: 'Download grátis, com espaço para dois livros.' },
   hero: {
     title: 'Ouça seus PDFs sem gastar dados',
@@ -293,6 +295,52 @@ export const pt: Copy = {
       {
         title: 'Mudanças e contato',
         body: ['Se estes termos mudarem, vamos atualizar esta página e a data no topo. Dúvidas? [Fale com a gente](contact).'],
+      },
+    ],
+  },
+  licenses: {
+    title: 'Licenças e marcas',
+    intro: `O ${app} e este site se apoiam no trabalho de outras pessoas. Aqui dizemos de quem é e com qual licença usamos. Nomes, avisos de copyright e licenças aparecem no texto original.`,
+    sections: [
+      {
+        title: 'Este site',
+        body: [
+          'A fonte e parte dos estilos vêm de projetos de código aberto.',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'As vozes com IA do app',
+        body: [
+          'As vozes com IA são geradas por computador. Elas usam modelos e dicionários de outros desenvolvedores, sem alterações. O texto completo das licenças está no app, em Ajustes → Licenças de código aberto.',
+          voiceCredits,
+          'Cada voz do NeuTTS toma como modelo uma gravação de alguns segundos de um acervo público, VCTK ou FLEURS. Algumas passaram antes por uma redução de ruído. As transcrições do FLEURS vêm do FLoRes. A parte que escolhe a leitura dos caracteres chineses foi treinada também com textos da Wikipédia em chinês.',
+          dataCredits,
+        ],
+      },
+      {
+        title: 'Como os PDFs são abertos',
+        body: [
+          'O app abre PDFs com o PDFium.',
+          pdfCredits,
+        ],
+      },
+      {
+        title: 'Os livros das imagens',
+        body: [
+          'O livro lido nas imagens do app é Dom Casmurro, de Machado de Assis. Ele já está livre de direitos autorais, assim como as outras obras literárias da estante. As capas foram desenhadas por nós. Títulos como o relatório anual e o manual da câmera são inventados.',
+        ],
+      },
+      {
+        title: 'Marcas',
+        body: [
+          [
+            'Apple, App Store, iCloud, iPad e iPhone são marcas da Apple Inc., registradas nos EUA e em outros países.',
+            'Android, Google e Google Play são marcas da Google LLC.',
+            'IOS é uma marca ou marca registrada da Cisco nos EUA e em outros países.',
+          ],
+          `Os outros nomes pertencem aos seus donos. O ${app} é um app independente: nenhuma dessas empresas ou projetos o cria, patrocina ou endossa.`,
+        ],
       },
     ],
   },

@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const en: Copy = {
     support: { title: `Help and contact | ${app}`, description: `How to import PDFs, change voices, restore a purchase and fix common problems in ${app}, plus how to reach us.` },
     privacy: { title: `Privacy policy | ${app}`, description: `What ${app} keeps on your phone, when it goes online, and what other companies receive when it does.` },
     terms: { title: `Terms of use | ${app}`, description: `The terms for using ${app}: your PDFs, the one-time unlock, refunds and voices.` },
+    licenses: { title: `Licenses and trademarks | ${app}`, description: `The fonts, voices, data and software behind ${app} and this website, with their authors, licenses and trademarks.` },
   },
-  nav: { support: 'Help', privacy: 'Privacy', terms: 'Terms', language: 'Language', skip: 'Skip to content' },
+  nav: { support: 'Help', privacy: 'Privacy', terms: 'Terms', licenses: 'Licenses', language: 'Language', skip: 'Skip to content' },
   store: {
     soon: 'Coming soon',
     appStore: 'App Store',
@@ -298,6 +300,52 @@ export const en: Copy = {
       {
         title: 'Changes and contact',
         body: ['If these terms change, we’ll update this page and the date at the top. If you have a question, [contact us](contact).'],
+      },
+    ],
+  },
+  licenses: {
+    title: 'Licenses and trademarks',
+    intro: `${app} and this website build on other people’s work. This page says whose, and under which licenses. Names, copyright lines and licenses are given in their original wording.`,
+    sections: [
+      {
+        title: 'This website',
+        body: [
+          'The font and part of the styling come from open-source projects.',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'AI voices in the app',
+        body: [
+          'The AI voices are computer-generated. They run on models and dictionaries from other developers, which we use unchanged. The full license texts are in the app, under Settings → Open-source licenses.',
+          voiceCredits,
+          'Each NeuTTS voice is modeled on a clip of a few seconds from a public speech collection, VCTK or FLEURS. Some clips were cleaned up first. The FLEURS transcripts come from FLoRes. Text from Chinese Wikipedia helped train the part that picks readings for Chinese characters.',
+          dataCredits,
+        ],
+      },
+      {
+        title: 'Opening PDFs',
+        body: [
+          'The app opens PDFs with PDFium.',
+          pdfCredits,
+        ],
+      },
+      {
+        title: 'Books in the screenshots',
+        body: [
+          'The book being read in the screenshots is Alice’s Adventures in Wonderland by Lewis Carroll. It is old enough to be free of copyright, and so are the other literary works on the shelf. We drew the covers. Titles such as the annual report and the camera guide are made up.',
+        ],
+      },
+      {
+        title: 'Trademarks',
+        body: [
+          [
+            'Apple, App Store, iCloud, iPad and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.',
+            'Android, Google and Google Play are trademarks of Google LLC.',
+            'IOS is a trademark or registered trademark of Cisco in the U.S. and other countries.',
+          ],
+          `Other names belong to their owners. ${app} is an independent app. None of these companies or projects makes, sponsors or endorses it.`,
+        ],
       },
     ],
   },

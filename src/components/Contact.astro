@@ -16,10 +16,8 @@ const t = getCopy(Astro.props.locale).contact;
 <noscript><p class="mt-4">{t.noScript}</p></noscript>
 
 <script>
-  import { SITE } from '../site';
+  import { address, write } from '../lib/mail';
 
-  const address = () => [...atob(SITE.mail)].reverse().join('');
-  const write = () => location.assign(`mailto:${address()}?subject=${SITE.name}`);
   const box = document.getElementById('contact-buttons')!;
   const copy = box.querySelector<HTMLButtonElement>('[data-copy]')!;
   box.querySelector('[data-write]')!.addEventListener('click', write);

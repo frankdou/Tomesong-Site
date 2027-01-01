@@ -44,7 +44,7 @@ export const ogLocale: Record<Locale, string> = {
   fr: 'fr_FR',
 };
 
-export const pages = ['home', 'support', 'privacy', 'terms'] as const;
+export const pages = ['home', 'support', 'privacy', 'terms', 'licenses'] as const;
 export type Page = (typeof pages)[number];
 
 /** 站内地址，以斜杠开头和结尾。 */

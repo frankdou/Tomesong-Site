@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const ko: Copy = {
     support: { title: `도움말과 문의 | ${app}`, description: `${app}에서 PDF 가져오기, 음성 바꾸기, 구매 복원, 자주 생기는 문제 해결 방법과 문의처를 안내합니다.` },
     privacy: { title: `개인정보 처리방침 | ${app}`, description: `${app}이 휴대폰에 저장하는 것, 인터넷에 연결되는 때, 그때 누가 무엇을 받는지 설명합니다.` },
     terms: { title: `이용약관 | ${app}`, description: `${app} 이용약관: 가져온 PDF, 한 번 구매, 환불, 음성.` },
+    licenses: { title: `라이선스와 상표 | ${app}`, description: `${app}과 이 웹사이트에 쓰인 글꼴, 음성, 데이터, 소프트웨어의 저작자와 라이선스, 상표 안내입니다.` },
   },
-  nav: { support: '도움말', privacy: '개인정보', terms: '이용약관', language: '언어', skip: '본문으로 이동' },
+  nav: { support: '도움말', privacy: '개인정보', terms: '이용약관', licenses: '라이선스와 상표', language: '언어', skip: '본문으로 이동' },
   store: { soon: '출시 예정', appStore: 'App Store', googlePlay: 'Google Play', note: '무료로 내려받아 책 두 권까지 넣을 수 있습니다.' },
   hero: {
     title: '데이터 걱정 없이 듣는 PDF',
@@ -293,6 +295,52 @@ export const ko: Copy = {
       {
         title: '변경과 문의',
         body: ['약관이 바뀌면 이 페이지와 위의 날짜를 고칩니다. 궁금한 점이 있으면 [문의해 주세요](contact).'],
+      },
+    ],
+  },
+  licenses: {
+    title: '라이선스와 상표',
+    intro: `${app}과 이 웹사이트에는 다른 분들이 만든 결과물이 쓰였습니다. 누가 만들었고 어떤 라이선스로 쓰는지 이 페이지에 적었습니다. 이름과 저작권 표시, 라이선스는 원문 그대로 실었습니다.`,
+    sections: [
+      {
+        title: '이 웹사이트',
+        body: [
+          '글꼴과 일부 스타일은 오픈소스 프로젝트에서 가져왔습니다.',
+          siteCredits,
+        ],
+      },
+      {
+        title: '앱의 AI 음성',
+        body: [
+          'AI 음성은 컴퓨터가 합성한 음성입니다. 다른 개발자가 만든 모델과 사전을 수정하지 않고 사용합니다. 라이선스 전문은 앱의 ‘설정 → 오픈소스 라이선스’에 있습니다.',
+          voiceCredits,
+          'NeuTTS 음성은 저마다 공개 음성 자료인 VCTK나 FLEURS에서 고른 몇 초짜리 녹음을 본떠 만들었습니다. 일부 녹음은 먼저 잡음을 줄였습니다. FLEURS의 대본은 FLoRes에서 온 것입니다. 중국어 한자의 발음을 가려내는 부분은 중국어 위키백과의 글도 사용해 학습했습니다.',
+          dataCredits,
+        ],
+      },
+      {
+        title: 'PDF 열기',
+        body: [
+          '앱은 PDFium으로 PDF를 엽니다.',
+          pdfCredits,
+        ],
+      },
+      {
+        title: '스크린샷 속 책',
+        body: [
+          '스크린샷에서 읽고 있는 책은 〈운수 좋은 날〉(현진건)입니다. 오래되어 저작권이 끝난 작품이며, 책장에 있는 다른 문학 작품도 마찬가지입니다. 표지는 저희가 직접 그렸습니다. 연간 보고서나 카메라 설명서 같은 제목은 지어낸 것입니다.',
+        ],
+      },
+      {
+        title: '상표',
+        body: [
+          [
+            'Apple, App Store, iCloud, iPad, iPhone은 미국 및 기타 국가에서 등록된 Apple Inc.의 상표입니다.',
+            'Android, Google, Google Play는 Google LLC의 상표입니다.',
+            'IOS는 미국 및 기타 국가에서 Cisco의 상표 또는 등록 상표입니다.',
+          ],
+          `그 밖의 이름은 각 소유자의 것입니다. ${app}은 독립적으로 만든 앱이며, 위의 회사나 프로젝트가 제작하거나 후원하거나 보증하지 않습니다.`,
+        ],
       },
     ],
   },

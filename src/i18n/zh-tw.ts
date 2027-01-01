@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const zhTw: Copy = {
     support: { title: `說明與聯絡 | ${app}`, description: `${app} 怎麼匯入 PDF、換聲音、恢復購買，遇到常見問題怎麼辦，以及怎麼聯絡我們。` },
     privacy: { title: `隱私權政策 | ${app}`, description: `${app} 在你的手機上存了什麼，什麼時候會連網，連網時誰會收到什麼。` },
     terms: { title: `使用條款 | ${app}`, description: `使用 ${app} 的條款：你的 PDF、一次買斷、退款和聲音。` },
+    licenses: { title: `授權與商標 | ${app}`, description: `${app} 和這個網站用到的字型、聲音、資料和軟體：作者是誰、依什麼授權使用，以及商標聲明。` },
   },
-  nav: { support: '說明', privacy: '隱私', terms: '條款', language: '語言', skip: '跳到內文' },
+  nav: { support: '說明', privacy: '隱私', terms: '條款', licenses: '授權與商標', language: '語言', skip: '跳到內文' },
   store: { soon: '即將推出', appStore: 'App Store', googlePlay: 'Google Play', note: '免費下載，可放兩本書。' },
   hero: {
     title: '離線聽 PDF，不耗流量',
@@ -293,6 +295,52 @@ export const zhTw: Copy = {
       {
         title: '變更和聯絡',
         body: ['條款有變動時，我們會更新這一頁和頂端的日期。有問題請[聯絡我們](contact)。'],
+      },
+    ],
+  },
+  licenses: {
+    title: '授權與商標',
+    intro: `${app} 和這個網站用到了別人的成果。這一頁寫明是誰的、依什麼授權使用。名稱、版權聲明和授權都保留原文。`,
+    sections: [
+      {
+        title: '這個網站',
+        body: [
+          '字型和一部分樣式來自開源專案。',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'App 裡的 AI 語音',
+        body: [
+          'AI 語音由電腦合成，用到了其他開發者的模型和詞典，我們沒有更動。授權全文在 App 的「設定 → 開源授權」裡。',
+          voiceCredits,
+          '每個 NeuTTS 聲音都參照一段幾秒鐘的錄音，錄音來自公開的語音資料 VCTK 或 FLEURS，有些先做過降噪處理。FLEURS 的文字稿來自 FLoRes。判斷多音字讀音的部分，訓練時用到了中文維基百科的文字。',
+          dataCredits,
+        ],
+      },
+      {
+        title: '開啟 PDF',
+        body: [
+          'App 用 PDFium 開啟 PDF。',
+          pdfCredits,
+        ],
+      },
+      {
+        title: '截圖裡的書',
+        body: [
+          '截圖裡正在唸的是《老殘遊記》，作者劉鶚。這本書年代久遠，已經沒有版權；書架上的其他文學作品也一樣。封面是我們自己畫的。年度報告、相機手冊之類的書名是虛構的。',
+        ],
+      },
+      {
+        title: '商標',
+        body: [
+          [
+            'Apple、App Store、iCloud、iPad 和 iPhone 是 Apple Inc. 在美國和其他國家/地區註冊的商標。',
+            'Android、Google 和 Google Play 是 Google LLC 的商標。',
+            'IOS 是 Cisco 在美國和其他國家/地區的商標或註冊商標。',
+          ],
+          `其他名稱歸各自的所有者。${app} 是一款獨立製作的 App，並非由上述公司或專案製作、贊助或認可。`,
+        ],
       },
     ],
   },

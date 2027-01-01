@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const de: Copy = {
     support: { title: `Hilfe und Kontakt | ${app}`, description: `PDFs importieren, Stimme wechseln, Kauf wiederherstellen und häufige Probleme in ${app} lösen, und wie du uns erreichst.` },
     privacy: { title: `Datenschutzerklärung | ${app}`, description: `Was ${app} auf deinem Handy speichert, wann die App ins Internet geht und wer dabei was erhält.` },
     terms: { title: `Nutzungsbedingungen | ${app}`, description: `Die Bedingungen für ${app}: deine PDFs, der einmalige Kauf, Erstattungen und Stimmen.` },
+    licenses: { title: `Lizenzen und Marken | ${app}`, description: `Schriften, Stimmen, Daten und Software hinter ${app} und dieser Website, mit Urhebern, Lizenzen und Marken.` },
   },
-  nav: { support: 'Hilfe', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', language: 'Sprache', skip: 'Zum Inhalt' },
+  nav: { support: 'Hilfe', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', licenses: 'Lizenzen', language: 'Sprache', skip: 'Zum Inhalt' },
   store: { soon: 'Demnächst', appStore: 'App Store', googlePlay: 'Google Play', note: 'Kostenlos laden, mit Platz für zwei Bücher.' },
   hero: {
     title: 'Hör deine PDFs offline',
@@ -293,6 +295,52 @@ export const de: Copy = {
       {
         title: 'Änderungen und Kontakt',
         body: ['Ändern sich diese Bedingungen, aktualisieren wir diese Seite und das Datum oben. Bei Fragen [schreib uns](contact).'],
+      },
+    ],
+  },
+  licenses: {
+    title: 'Lizenzen und Marken',
+    intro: `${app} und diese Website bauen auf der Arbeit anderer auf. Hier steht, von wem sie stammt und unter welcher Lizenz wir sie nutzen. Namen, Copyright-Vermerke und Lizenzen stehen im Original.`,
+    sections: [
+      {
+        title: 'Diese Website',
+        body: [
+          'Die Schrift und ein Teil der Gestaltung stammen aus Open-Source-Projekten.',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'KI-Stimmen in der App',
+        body: [
+          'Die KI-Stimmen werden vom Computer erzeugt. Sie nutzen Modelle und Wörterbücher anderer Entwickler, die wir unverändert verwenden. Die vollständigen Lizenztexte findest du in der App unter Einstellungen → Open-Source-Lizenzen.',
+          voiceCredits,
+          'Jede NeuTTS-Stimme orientiert sich an einer Aufnahme von wenigen Sekunden aus einer öffentlichen Sprachsammlung, VCTK oder FLEURS. Bei einigen wurde vorher das Rauschen entfernt. Die Abschriften zu FLEURS stammen aus FLoRes. Der Teil, der die Lesung chinesischer Schriftzeichen bestimmt, wurde auch mit Texten der chinesischen Wikipedia trainiert.',
+          dataCredits,
+        ],
+      },
+      {
+        title: 'PDFs öffnen',
+        body: [
+          'Die App öffnet PDFs mit PDFium.',
+          pdfCredits,
+        ],
+      },
+      {
+        title: 'Bücher auf den Bildern',
+        body: [
+          'Auf den Bildern der App wird aus „Kinder- und Hausmärchen“ (Brüder Grimm) vorgelesen. Das Werk ist nicht mehr urheberrechtlich geschützt, ebenso wenig wie die anderen literarischen Werke im Regal. Die Umschläge haben wir selbst gezeichnet. Titel wie der Jahresbericht oder das Kamera-Handbuch sind erfunden.',
+        ],
+      },
+      {
+        title: 'Marken',
+        body: [
+          [
+            'Apple, App Store, iCloud, iPad und iPhone sind Marken der Apple Inc., eingetragen in den USA und weiteren Ländern.',
+            'Android, Google und Google Play sind Marken von Google LLC.',
+            'IOS ist eine Marke oder eingetragene Marke von Cisco in den USA und weiteren Ländern.',
+          ],
+          `Andere Namen gehören ihren jeweiligen Inhabern. ${app} ist eine unabhängige App und wird von keinem dieser Unternehmen oder Projekte hergestellt, gesponsert oder empfohlen.`,
+        ],
       },
     ],
   },

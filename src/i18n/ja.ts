@@ -1,4 +1,5 @@
 import { SITE } from '../site';
+import { dataCredits, pdfCredits, siteCredits, voiceCredits } from './credits';
 import type { Copy } from './types';
 
 const app = SITE.name;
@@ -12,8 +13,9 @@ export const ja: Copy = {
     support: { title: `ヘルプとお問い合わせ | ${app}`, description: `${app}へのPDFの取り込み方、音声の変更、購入の復元、よくある問題の直し方と、お問い合わせ先。` },
     privacy: { title: `プライバシーポリシー | ${app}`, description: `${app}が端末に保存するもの、通信するとき、そのとき誰に何が届くのかを説明します。` },
     terms: { title: `利用規約 | ${app}`, description: `${app}の利用規約。取り込むPDF、買い切り、返金、音声について。` },
+    licenses: { title: `ライセンスと商標 | ${app}`, description: `${app}とこのサイトで使っているフォント、音声、データ、ソフトウェアの作者とライセンス、商標について。` },
   },
-  nav: { support: 'ヘルプ', privacy: 'プライバシー', terms: '利用規約', language: '言語', skip: '本文へ移動' },
+  nav: { support: 'ヘルプ', privacy: 'プライバシー', terms: '利用規約', licenses: 'ライセンスと商標', language: '言語', skip: '本文へ移動' },
   store: { soon: '近日公開', appStore: 'App Store', googlePlay: 'Google Play', note: 'ダウンロードは無料。本棚に2冊まで置けます。' },
   hero: {
     title: 'PDFを、オフラインで聴く',
@@ -293,6 +295,52 @@ export const ja: Copy = {
       {
         title: '変更とお問い合わせ',
         body: ['規約を変更するときは、このページと上の日付を更新します。ご質問は、[お問い合わせ](contact)からお送りください。'],
+      },
+    ],
+  },
+  licenses: {
+    title: 'ライセンスと商標',
+    intro: `${app}とこのサイトは、ほかの方々の成果を使って作られています。このページでは、その作者とライセンスを示します。名称、著作権表示、ライセンスは原文のまま載せています。`,
+    sections: [
+      {
+        title: 'このサイト',
+        body: [
+          'フォントとスタイルの一部に、オープンソースのものを使っています。',
+          siteCredits,
+        ],
+      },
+      {
+        title: 'アプリのAI音声',
+        body: [
+          'AI音声はコンピューターによる合成音声です。ほかの開発者が作ったモデルと辞書を、変更せずに使っています。ライセンスの全文は、アプリの「設定 → オープンソースライセンス」にあります。',
+          voiceCredits,
+          'NeuTTSの各音声は、公開されている音声データ（VCTKまたはFLEURS）の数秒の録音をもとにしています。一部の録音は、先に雑音を取り除いています。FLEURSの書き起こしはFLoResのものです。中国語の漢字の読み分けには、中国語版ウィキペディアの文章を使って学習したモデルを使っています。',
+          dataCredits,
+        ],
+      },
+      {
+        title: 'PDFを開くしくみ',
+        body: [
+          'PDFを開くのにPDFiumを使っています。',
+          pdfCredits,
+        ],
+      },
+      {
+        title: 'スクリーンショットの本',
+        body: [
+          'スクリーンショットで読み上げている本は、『注文の多い料理店』（宮沢賢治）です。著作権の保護期間が終わった作品で、本棚にあるほかの文学作品も同じです。表紙は私たちが描きました。年次報告書やカメラの説明書などは架空のものです。',
+        ],
+      },
+      {
+        title: '商標',
+        body: [
+          [
+            'Apple、App Store、iCloud、iPad、iPhoneは、米国およびその他の国や地域で登録されたApple Inc.の商標です。',
+            'Android、Google、Google Playは、Google LLCの商標です。',
+            'IOSは、米国およびその他の国におけるCiscoの商標または登録商標です。',
+          ],
+          `そのほかの名称は、それぞれの所有者に帰属します。${app}は個人が独自に開発したアプリで、上記の企業やプロジェクトが制作、後援、推奨するものではありません。`,
+        ],
       },
     ],
   },

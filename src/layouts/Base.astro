@@ -51,7 +51,7 @@ const graph = {
 };
 // 上架后，iPhone 的 Safari 会在页顶显示“在 App Store 打开”
 const appStoreId = SITE.appStore?.match(/id(\d+)/)?.[1];
-const footer = ['support', 'privacy', 'terms'] as const;
+const footer = ['support', 'privacy', 'terms', 'licenses'] as const;
 ---
 
 <!doctype html>
@@ -86,7 +86,7 @@ const footer = ['support', 'privacy', 'terms'] as const;
   </head>
   <body>
     <a href="#main" class="sr-only z-20 rounded-lg bg-ink px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3">{t.nav.skip}</a>
-    <header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+    <header class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-4 md:px-8">
       <a href={pathFor(locale, 'home')} class="flex items-center gap-2.5 font-display text-xl font-bold">
         <Image src={icon} alt="" width={36} height={36} densities={[1, 2, 3]} loading="eager" class="rounded-[9px]" />
         {SITE.name}
@@ -129,5 +129,9 @@ const footer = ['support', 'privacy', 'terms'] as const;
         </ul>
       </div>
     </footer>
+    <script>
+      import { openMail } from '../lib/mail';
+      document.addEventListener('click', openMail);
+    </script>
   </body>
 </html>
