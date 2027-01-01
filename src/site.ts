@@ -1,7 +1,7 @@
 // 全站设置。换域名、上架、换联系邮箱，都只改这个文件。
 export const SITE = {
   // 网站地址，结尾不带斜杠。网页里的 canonical、hreflang、分享图、站点地图和 robots.txt 都从这里来。
-  url: 'https://tomesong-site.pages.dev',
+  url: 'https://tomesong.pages.dev',
 
   // App 的名字，和 App 仓库 pubspec.yaml 的 app_name 一致
   name: 'Tomesong',

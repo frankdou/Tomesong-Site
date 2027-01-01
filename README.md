@@ -34,9 +34,9 @@ npm run preview   # 看产物
 
 ## 部署（Cloudflare Pages）
 
-1. Cloudflare 控制台 → Workers & Pages → Create → Pages → Connect to Git，选 `frankdou/Tomesong-Site`，项目名填 `tomesong-site`。
-2. Framework preset 选 Astro，构建命令 `npm run build`，输出文件夹 `dist`。
-3. 分到的地址如果不是 `https://tomesong-site.pages.dev`，改 `src/site.ts` 的 `url` 再推送一次；否则 canonical、站点地图和分享图都会指向错的地址。
+1. Cloudflare 控制台 → Workers & Pages → Create application → 拉到页面最下面，点去 Pages 的链接（Get started 或 Continue to Pages）→ Import an existing Git repository，选 `frankdou/Tomesong-Site` → Begin setup。页面上面默认的选项会建成 Worker，地址是 `项目名.账号名.workers.dev`，不是这里要的。
+2. 项目名填 `tomesong`（网址由它决定，建好后不能改，只能删掉重建），生产分支选 `master`，Framework preset 选 Astro，构建命令 `npm run build`，输出文件夹 `dist`。
+3. 分到的地址如果不是 `https://tomesong.pages.dev`，改 `src/site.ts` 的 `url` 再推送一次；否则 canonical、站点地图和分享图都会指向错的地址。
 4. 以后推送到 master 就会自动部署。
 
 这个仓库的 Release `voices` 放着 App 要下载的声音，不要删，也不要改仓库名或设成私有。
